@@ -5,6 +5,7 @@ import { Footer } from "./Footer";
 import { WhatsAppWidget } from "./WhatsAppWidget";
 import { MobileStickyCTA } from "./MobileStickyCTA";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 /**
  * Everything global: header, footer, the one contact modal, the WhatsApp
@@ -23,6 +24,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <MobileStickyCTA />
       <ContactModal />
       <OrganizationJsonLd />
+      <RevealObserver />
     </ContactModalProvider>
   );
 }

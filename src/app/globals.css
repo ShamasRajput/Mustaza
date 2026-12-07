@@ -468,3 +468,87 @@ dialog.contact-dialog[open]::backdrop {
 .section-light .btn-whatsapp:hover {
   background: #e9f8ef;
 }
+
+/* ------------------------------------------------------------------ */
+/* Animations (all off under prefers-reduced-motion)                   */
+/* ------------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sheen {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  30%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance: staggered with --d */
+  .rise {
+    animation: rise 750ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .panel-in {
+    animation: panel-in 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Horizon line draws itself across the page */
+  .draw-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1800ms cubic-bezier(0.4, 0, 0.2, 1) 500ms forwards;
+  }
+
+  /* Slow light sweep across highlighted words */
+  .text-sheen {
+    background: linear-gradient(90deg, #7da2ff 0%, #7da2ff 35%, #d2ddff 50%, #7da2ff 65%, #7da2ff 100%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 5s linear infinite;
+  }
+
+  /* WhatsApp button: a ring pulses out every few seconds */
+  .wa-pulse::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #25d366;
+    z-index: -1;
+    animation: wa-ring 4s ease-out 2s infinite;
+  }
+}

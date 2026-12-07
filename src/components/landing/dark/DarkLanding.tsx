@@ -46,7 +46,7 @@ export function DarkLanding() {
 }
 
 function Kicker({ children }: { children: React.ReactNode }) {
-  return <p className="text-[0.8rem] font-semibold uppercase tracking-[0.03em] text-highlight">{children}</p>;
+  return <p data-reveal="" className="text-[0.8rem] font-semibold uppercase tracking-[0.03em] text-highlight">{children}</p>;
 }
 
 /* ---------------- Attention ---------------- */
@@ -67,14 +67,14 @@ function HeroSection() {
         <div className="pb-4 lg:pb-24">
           <Kicker>FBR · SRB · UAE FTA — Karachi &amp; London</Kicker>
           <h1 id="hero-title" className="mt-6 text-[2.4rem] leading-[1.08] text-white sm:text-[3.4rem] lg:text-[3.9rem]">
-            <span className="block sm:whitespace-nowrap">Bill at full speed.</span>
-            <span className="mt-1 block text-highlight sm:whitespace-nowrap">Stay tax&#8209;ready.</span>
+            <span className="rise block [--d:80ms] sm:whitespace-nowrap">Bill at full speed.</span>
+            <span className="rise mt-1 block [--d:180ms] sm:whitespace-nowrap"><span className="text-sheen text-highlight">Stay tax&#8209;ready.</span></span>
           </h1>
-          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-muted sm:text-xl">
+          <p className="rise mt-7 max-w-[34rem] text-lg leading-relaxed text-muted [--d:280ms] sm:text-xl">
             Accounting, billing, ERP and HR software that reports every invoice to FBR, SRB or the UAE FTA as you
             sell. Set up for you, trained in Urdu and English, supported on WhatsApp.
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="rise mt-9 flex flex-col gap-3 [--d:380ms] sm:flex-row">
             <ContactTrigger intent="review" source="hero-dark" className="btn btn-primary text-base">
               Get a free compliance review <span className="arrow" aria-hidden="true">→</span>
             </ContactTrigger>
@@ -82,7 +82,7 @@ function HeroSection() {
               <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
             </a>
           </div>
-          <p className="mt-6 text-sm text-muted">
+          <p className="rise mt-6 text-sm text-muted [--d:460ms]">
             Prefer to try it first?{" "}
             <ContactTrigger intent="trial" source="hero-dark-trial" className="link-underline font-semibold text-ink">
               Start a 30-day free trial
@@ -90,7 +90,7 @@ function HeroSection() {
           </p>
         </div>
 
-        <ConsolePanel className="mx-auto aspect-[5/6] w-full max-w-[440px] lg:mb-6 lg:mr-0">
+        <ConsolePanel className="panel-in mx-auto aspect-[5/6] w-full max-w-[440px] [--d:250ms] lg:mb-6 lg:mr-0">
           <TransmissionLog />
         </ConsolePanel>
       </div>
@@ -107,7 +107,7 @@ function HeroSection() {
             </linearGradient>
           </defs>
           <path d="M0 78 C 260 18, 520 14, 760 52 S 1180 104, 1440 40 V110 H0 Z" fill="var(--bg-alt)" />
-          <path d="M0 78 C 260 18, 520 14, 760 52 S 1180 104, 1440 40" fill="none" stroke="url(#horizon-stroke)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+          <path d="M0 78 C 260 18, 520 14, 760 52 S 1180 104, 1440 40" pathLength={1} className="draw-line" fill="none" stroke="url(#horizon-stroke)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
 
@@ -115,7 +115,7 @@ function HeroSection() {
       <div className="relative bg-bg-alt">
         <dl className="container-x grid grid-cols-2 gap-y-8 pb-14 pt-4 lg:grid-cols-4 lg:pb-16">
           {facts.map((f, i) => (
-            <div key={f.label} className={`pr-4 ${i % 2 === 1 ? "border-l border-line pl-5 lg:pl-8" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-8" : ""}`}>
+            <div key={f.label} data-reveal="" style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className={`pr-4 ${i % 2 === 1 ? "border-l border-line pl-5 lg:pl-8" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-8" : ""}`}>
               <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.03em] text-highlight">{f.label}</dt>
               <dd className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">{f.value}</dd>
               <dd className="mt-1 text-sm text-muted">{f.detail}</dd>
@@ -135,11 +135,11 @@ function JurisdictionSection() {
       <div className="container-x">
         <div className="max-w-3xl">
           <Kicker>Who do you report to?</Kicker>
-          <h2 id="jur-title" className="mt-5 text-4xl text-ink sm:text-5xl">
+          <h2 data-reveal="" id="jur-title" className="mt-5 text-4xl text-ink sm:text-5xl">
             One business, up to three tax authorities. We connect all of them.
           </h2>
         </div>
-        <div className="mt-14">
+        <div data-reveal="" className="mt-14">
           <JurisdictionSwitcher />
         </div>
         <p className="mt-12 max-w-3xl font-mono text-xs leading-relaxed text-muted">
@@ -158,7 +158,7 @@ function ServicesSection() {
         <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <Kicker>The software</Kicker>
-            <h2 id="services-title" className="mt-5 text-4xl text-ink sm:text-5xl">
+            <h2 data-reveal="" id="services-title" className="mt-5 text-4xl text-ink sm:text-5xl">
               Pick where you are. We&apos;ll take it from there.
             </h2>
           </div>
@@ -166,7 +166,9 @@ function ServicesSection() {
             All services
           </Link>
         </div>
-        <ServiceExplorer services={services} />
+        <div data-reveal="">
+          <ServiceExplorer services={services} />
+        </div>
       </div>
     </section>
   );
@@ -184,7 +186,7 @@ function BenefitsSection() {
       />
       <div className="container-x relative">
         <Kicker>Why businesses choose Mustaza</Kicker>
-        <h2 id="why-title" className="mt-5 max-w-4xl text-4xl text-ink sm:text-[3.4rem]">
+        <h2 data-reveal="" id="why-title" className="mt-5 max-w-4xl text-4xl text-ink sm:text-[3.4rem]">
           Engineers who answer the phone, software that keeps working when the internet doesn&apos;t.
         </h2>
         <ol className="mt-16 grid gap-y-12 md:grid-cols-2 md:gap-x-16">
@@ -219,7 +221,7 @@ function ProcessSection() {
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Kicker>From review to go-live</Kicker>
-          <h2 id="process-title" className="mt-5 text-4xl text-ink sm:text-5xl">
+          <h2 data-reveal="" id="process-title" className="mt-5 text-4xl text-ink sm:text-5xl">
             Four steps. Usually one day for FBR.
           </h2>
           <p className="mt-6 text-lg text-muted">
@@ -257,7 +259,7 @@ function TrustSection() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <Kicker>On the record</Kicker>
-            <h2 id="trust-title" className="mt-5 text-4xl text-ink sm:text-5xl">
+            <h2 data-reveal="" id="trust-title" className="mt-5 text-4xl text-ink sm:text-5xl">
               We don&apos;t name clients. We show you the system.
             </h2>
             <p className="mt-6 text-lg text-muted">{principles[3].desc}</p>
@@ -265,9 +267,9 @@ function TrustSection() {
               Request a live demo
             </ContactTrigger>
           </div>
-          <div className="grid gap-px overflow-hidden rounded-brand-lg border border-line bg-line sm:grid-cols-2">
+          <div data-reveal="" className="grid gap-px overflow-hidden rounded-brand-lg border border-line bg-line sm:grid-cols-2">
             {offices.map((o) => (
-              <div key={o.city} className="bg-surface p-8">
+              <div key={o.city} className="bg-surface p-8 transition-colors duration-300 hover:bg-surface-2">
                 <p className="font-mono text-[11px] uppercase tracking-wide text-muted">{o.country}</p>
                 <p className="mt-2 font-display text-3xl font-bold text-ink">{o.city}</p>
                 <p className="mt-4 text-ink">{o.address}</p>
@@ -275,7 +277,7 @@ function TrustSection() {
               </div>
             ))}
             {principles.slice(0, 2).map((p) => (
-              <div key={p.title} className="bg-surface p-8">
+              <div key={p.title} className="bg-surface p-8 transition-colors duration-300 hover:bg-surface-2">
                 <p className="font-display text-xl font-bold text-ink">{p.title}</p>
                 <p className="mt-2 text-sm text-muted">{p.desc}</p>
               </div>
@@ -298,7 +300,7 @@ function FAQSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Kicker>Common questions</Kicker>
-            <h2 id="faq-title" className="mt-5 text-4xl text-ink sm:text-5xl">
+            <h2 data-reveal="" id="faq-title" className="mt-5 text-4xl text-ink sm:text-5xl">
               Before you ask
             </h2>
           </div>
@@ -306,7 +308,7 @@ function FAQSection() {
             Have a different question? Ask an engineer →
           </ContactTrigger>
         </div>
-        <div className="mt-12 grid gap-x-14 md:grid-cols-2">
+        <div data-reveal="" className="mt-12 grid gap-x-14 md:grid-cols-2">
           <FaqList faqs={landingFaqs.slice(0, 3)} />
           <FaqList faqs={landingFaqs.slice(3)} className="md:border-t" />
         </div>
@@ -326,11 +328,11 @@ function FinalConversion() {
         style={{ background: "radial-gradient(60% 70% at 50% 100%, rgba(79,123,255,0.10), transparent 70%)" }}
       />
       <div className="container-x relative">
-        <div className="grid overflow-hidden rounded-[28px] border border-line-strong/50 bg-surface lg:grid-cols-[0.9fr_1.1fr]">
+        <div data-reveal="" className="grid overflow-hidden rounded-[28px] border border-line-strong/50 bg-surface lg:grid-cols-[0.9fr_1.1fr]">
           <div className="relative flex flex-col justify-between gap-10 border-b border-line p-8 sm:p-12 lg:border-b-0 lg:border-r">
             <div>
               <Kicker>Talk to us</Kicker>
-              <h2 id="final-title" className="mt-5 text-4xl text-ink sm:text-5xl">
+              <h2 data-reveal="" id="final-title" className="mt-5 text-4xl text-ink sm:text-5xl">
                 Get a personalised plan for your business
               </h2>
               <p className="mt-5 text-lg text-muted">

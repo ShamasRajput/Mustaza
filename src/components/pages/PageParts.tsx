@@ -61,11 +61,11 @@ export function PageHero({
       />
       <div className="container-x relative pb-16 pt-10 sm:pb-20 sm:pt-12">
         <Breadcrumbs items={crumbs} />
-        <p className="eyebrow mt-10">{eyebrow}</p>
-        <h1 className="mt-4 max-w-4xl text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
-        <p className="mt-6 max-w-3xl text-lg text-muted sm:text-xl">{lead}</p>
-        {meta && <div className="mt-6 max-w-3xl font-mono text-xs leading-relaxed text-muted">{meta}</div>}
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+        <p className="eyebrow rise mt-10">{eyebrow}</p>
+        <h1 className="rise mt-4 max-w-4xl text-4xl [--d:80ms] sm:text-5xl lg:text-6xl">{title}</h1>
+        <p className="rise mt-6 max-w-3xl text-lg text-muted [--d:180ms] sm:text-xl">{lead}</p>
+        {meta && <div className="rise mt-6 max-w-3xl font-mono text-xs leading-relaxed text-muted [--d:240ms]">{meta}</div>}
+        <div className="rise mt-9 flex flex-col gap-3 [--d:300ms] sm:flex-row">
           <ContactTrigger intent={intent} service={service} source={source} className="btn btn-primary">
             {primaryLabel} <span className="arrow" aria-hidden="true">→</span>
           </ContactTrigger>
@@ -131,7 +131,7 @@ export function CtaPanel({
 
 export function SectionTitle({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead?: string }) {
   return (
-    <div className="max-w-3xl">
+    <div data-reveal="" className="max-w-3xl">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 className="mt-4 text-3xl sm:text-4xl">{title}</h2>
       {lead && <p className="mt-4 text-lg text-muted">{lead}</p>}
