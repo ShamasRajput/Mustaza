@@ -19,8 +19,7 @@ export const baseMetadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const lightViewport: Viewport = { themeColor: "#f6f5f1" };
-export const darkViewport: Viewport = { themeColor: "#050b22" };
+export const siteViewport: Viewport = { themeColor: "#050b22" };
 
 /** Per-page metadata with canonical + OG fields filled consistently. */
 export function pageMetadata({

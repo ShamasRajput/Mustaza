@@ -3,10 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  experimental: {
-    // Needed because the app has two root layouts (light + dark themes).
-    globalNotFound: true,
-  },
   turbopack: {
     rules: {
       "*.css": {
@@ -23,6 +19,7 @@ const nextConfig: NextConfig = {
       { source: "/home", destination: "/", permanent: true },
       // The dark landing is now the home page.
       { source: "/landing-dark", destination: "/", permanent: false },
+      { source: "/landing-light", destination: "/", permanent: false },
     ];
   },
   async headers() {

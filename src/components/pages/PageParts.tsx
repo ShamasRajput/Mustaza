@@ -75,7 +75,7 @@ export function PageHero({
             rel="noopener noreferrer"
             className="btn btn-whatsapp"
           >
-            <WhatsAppIcon className="h-5 w-5 text-[#1faa52]" /> Ask an expert on WhatsApp
+            <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
           </a>
         </div>
       </div>

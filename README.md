@@ -17,17 +17,16 @@ npm run build && npm start   # production build
 
 | Route | What it is |
 |---|---|
-| `/` | Home: dark landing ("Lamplight") |
-| `/landing-light` | Light landing ("Ledger"), canonical → `/` |
-| `/landing-dark` | Redirects to `/` |
+| `/` | Home (landing page) |
+| `/landing-dark`, `/landing-light` | Old review URLs, redirect to `/` |
 | `/services`, `/services/[slug]` | ERPNext, Easy Invoicing, HR & payroll, SRB, custom software |
 | `/fbr-digital-invoicing`, `/fbr-pos-integration`, `/fbr-invoice-api`, `/fbr-srb`, `/dubai-e-invoicing` | Compliance pages (same URLs as the Flutter sitemap) |
 | `/about`, `/contact`, `/blog`, `/blog/[slug]` | Company, contact fallback page, guides |
 | `/api/enquiry` | Form submission endpoint (POST) |
 
-Light and dark are two **root layouts** (`src/app/(site)` and `src/app/(dark)`), each setting
-`data-theme` on `<html>`. Both render the same `SiteChrome`, so header, footer, contact modal,
-WhatsApp widget and mobile sticky bar are shared. Moving between the two themes does a full page load (by design).
+The whole site uses one dark theme ("Lamplight"), set by the single root layout `src/app/layout.tsx`
+and the tokens in `src/app/globals.css`. Every page renders through `SiteChrome`: header, footer, contact modal,
+WhatsApp widget and mobile sticky bar.
 
 ## Contact form: environment variables
 
@@ -63,10 +62,10 @@ src/lib/enquiry.ts          shared validation; src/lib/whatsapp.ts link helpers
 src/app/api/enquiry         submission route
 src/components/chrome       Header, Desktop/MobileNavigation, Footer, WhatsAppWidget, MobileStickyCTA
 src/components/contact      ContactModalProvider (global state), ContactModal, ContactForm, ContactTrigger
-src/components/landing      light/LightLanding.tsx, dark/DarkLanding.tsx (+ interactive pieces)
+src/components/landing      dark/DarkLanding.tsx (+ interactive pieces)
 src/components/pages        templates for compliance, service and inner pages
-src/components/visuals      ReceiptDemo, TransmissionLog, ArchWindow, SampleQr (all labelled as samples)
-src/app/globals.css         theme tokens for both themes (Tailwind v4 @theme)
+src/components/visuals      ConsolePanel, TransmissionLog, SampleQr (all labelled as samples)
+src/app/globals.css         theme tokens (Tailwind v4 @theme)
 ```
 
 Any button that should open the form is `<ContactTrigger intent=… service=… source=…>`. It works from Server
@@ -80,4 +79,3 @@ Components, and `source` records which CTA opened the form (it's included in ERP
   Real office/team photos would strengthen the About and trust sections.
 - **Testimonials/logos:** intentionally absent (the About page says logos aren't published without consent).
   Add them only with client permission.
-- The sample receipt uses an illustrative 18% sales tax; it's labelled "sample, not a real IRN".

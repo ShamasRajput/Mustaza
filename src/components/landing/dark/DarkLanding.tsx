@@ -135,7 +135,7 @@ function JurisdictionSection() {
       <div className="container-x">
         <div className="max-w-3xl">
           <Kicker>Who do you report to?</Kicker>
-          <h2 id="jur-title" className="mt-5 text-4xl text-white sm:text-5xl">
+          <h2 id="jur-title" className="mt-5 text-4xl text-ink sm:text-5xl">
             One business, up to three tax authorities. We connect all of them.
           </h2>
         </div>
@@ -153,12 +153,12 @@ function JurisdictionSection() {
 
 function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-title" className="py-20 sm:py-28">
+    <section id="services" aria-labelledby="services-title" className="section-light py-20 sm:py-28">
       <div className="container-x">
         <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <Kicker>The software</Kicker>
-            <h2 id="services-title" className="mt-5 text-4xl text-white sm:text-5xl">
+            <h2 id="services-title" className="mt-5 text-4xl text-ink sm:text-5xl">
               Pick where you are. We&apos;ll take it from there.
             </h2>
           </div>
@@ -184,7 +184,7 @@ function BenefitsSection() {
       />
       <div className="container-x relative">
         <Kicker>Why businesses choose Mustaza</Kicker>
-        <h2 id="why-title" className="mt-5 max-w-4xl text-4xl text-white sm:text-[3.4rem]">
+        <h2 id="why-title" className="mt-5 max-w-4xl text-4xl text-ink sm:text-[3.4rem]">
           Engineers who answer the phone, software that keeps working when the internet doesn&apos;t.
         </h2>
         <ol className="mt-16 grid gap-y-12 md:grid-cols-2 md:gap-x-16">
@@ -192,7 +192,7 @@ function BenefitsSection() {
             <Reveal as="li" key={r.title} delay={i * 90} className={`flex gap-6 ${i % 2 === 1 ? "md:translate-y-14" : ""}`}>
               <span className="font-display text-5xl font-semibold leading-none text-highlight/80">{i + 1}</span>
               <div>
-                <h3 className="text-2xl text-white">{r.title}</h3>
+                <h3 className="text-2xl text-ink">{r.title}</h3>
                 <p className="mt-2 text-muted">{r.desc}</p>
               </div>
             </Reveal>
@@ -215,11 +215,11 @@ function BenefitsSection() {
 
 function ProcessSection() {
   return (
-    <section id="process" aria-labelledby="process-title" className="py-20 sm:py-28">
+    <section id="process" aria-labelledby="process-title" className="section-light border-y border-line py-20 sm:py-28">
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Kicker>From review to go-live</Kicker>
-          <h2 id="process-title" className="mt-5 text-4xl text-white sm:text-5xl">
+          <h2 id="process-title" className="mt-5 text-4xl text-ink sm:text-5xl">
             Four steps. Usually one day for FBR.
           </h2>
           <p className="mt-6 text-lg text-muted">
@@ -240,7 +240,7 @@ function ProcessSection() {
                 <span className="h-1.5 w-1.5 rounded-full bg-highlight" />
               </span>
               <p className="font-mono text-xs text-highlight">STEP 0{i + 1}</p>
-              <h3 className="mt-2 text-3xl text-white">{s.title}</h3>
+              <h3 className="mt-2 text-3xl text-ink">{s.title}</h3>
               <p className="mt-3 max-w-md text-lg text-muted">{s.desc}</p>
             </Reveal>
           ))}
@@ -257,7 +257,7 @@ function TrustSection() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <Kicker>On the record</Kicker>
-            <h2 id="trust-title" className="mt-5 text-4xl text-white sm:text-5xl">
+            <h2 id="trust-title" className="mt-5 text-4xl text-ink sm:text-5xl">
               We don&apos;t name clients. We show you the system.
             </h2>
             <p className="mt-6 text-lg text-muted">{principles[3].desc}</p>
@@ -269,14 +269,14 @@ function TrustSection() {
             {offices.map((o) => (
               <div key={o.city} className="bg-surface p-8">
                 <p className="font-mono text-[11px] uppercase tracking-wide text-muted">{o.country}</p>
-                <p className="mt-2 font-display text-3xl font-bold text-white">{o.city}</p>
+                <p className="mt-2 font-display text-3xl font-bold text-ink">{o.city}</p>
                 <p className="mt-4 text-ink">{o.address}</p>
                 <p className="mt-3 text-sm text-muted">{o.note}</p>
               </div>
             ))}
             {principles.slice(0, 2).map((p) => (
               <div key={p.title} className="bg-surface p-8">
-                <p className="font-display text-xl font-bold text-white">{p.title}</p>
+                <p className="font-display text-xl font-bold text-ink">{p.title}</p>
                 <p className="mt-2 text-sm text-muted">{p.desc}</p>
               </div>
             ))}
@@ -293,12 +293,12 @@ function TrustSection() {
 
 function FAQSection() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-20 sm:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="section-light py-20 sm:py-28">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Kicker>Common questions</Kicker>
-            <h2 id="faq-title" className="mt-5 text-4xl text-white sm:text-5xl">
+            <h2 id="faq-title" className="mt-5 text-4xl text-ink sm:text-5xl">
               Before you ask
             </h2>
           </div>
@@ -330,7 +330,7 @@ function FinalConversion() {
           <div className="relative flex flex-col justify-between gap-10 border-b border-line p-8 sm:p-12 lg:border-b-0 lg:border-r">
             <div>
               <Kicker>Talk to us</Kicker>
-              <h2 id="final-title" className="mt-5 text-4xl text-white sm:text-5xl">
+              <h2 id="final-title" className="mt-5 text-4xl text-ink sm:text-5xl">
                 Get a personalised plan for your business
               </h2>
               <p className="mt-5 text-lg text-muted">

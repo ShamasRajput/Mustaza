@@ -1,47 +1,11 @@
 ﻿@import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Theme tokens                                                        */
-/* Light = "Ledger": warm paper, navy ink, squared edges, editorial.   */
-/* Dark  = "Lamplight": deep navy, dome-gold accent, softer geometry.  */
-/* Shared components read only these variables, so the header, form   */
-/* and modal adapt to whichever theme the route's root layout sets.    */
+/* Theme tokens: "Lamplight" (dark only). Deep navy, brand-blue action. */
+/* Components read only these variables.                               */
 /* ------------------------------------------------------------------ */
 
-:root,
-[data-theme="light"] {
-  --bg: #f5f7fb;
-  --bg-alt: #edf1f7;
-  --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --accent: #1f55f5;
-  --accent-hover: #1643c8;
-  --accent-ink: #ffffff;
-  --accent-soft: #e6edfe;
-  --link: #1f55f5;
-  --cta: #1f55f5;
-  --cta-hover: #1643c8;
-  --cta-ink: #ffffff;
-  --navy: #0b1530;
-  --on-navy: #e2e8f8;
-  --on-navy-muted: #a3b2d6;
-  --ok: #047857;
-  --ok-soft: #dff3e9;
-  --danger: #b42318;
-  --danger-soft: #fdecea;
-  --highlight: #1f55f5;
-  --radius: 8px;
-  --radius-lg: 12px;
-  --shadow-pop: 0 30px 80px -30px rgba(15, 23, 42, 0.3);
-  --backdrop: rgba(15, 23, 42, 0.5);
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
+:root {
   --bg: #050b22;
   --bg-alt: #081130;
   --surface: #0c1739;
@@ -360,14 +324,6 @@ dialog.contact-dialog[open]::backdrop {
   }
 }
 
-@keyframes print-in {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(-100px);
-  }
-}
 @keyframes blink {
   50% {
     opacity: 0;
@@ -413,19 +369,19 @@ dialog.contact-dialog[open]::backdrop {
 }
 
 /* Grid items may shrink below their min-content width (prevents mobile overflow
-   from long unbreakable lines such as the receipt's mono text). */
+   from long unbreakable lines such as mono invoice text). */
 .grid > * {
   min-width: 0;
 }
 
 /* ------------------------------------------------------------------ */
 /* Custom pointer (desktop / mouse only)                               */
-/* Arrow in brand blue; over clickable things a dot appears beside it. */
+/* Light-blue arrow; over clickable things a dot appears beside it.     */
 /* ------------------------------------------------------------------ */
 @media (hover: hover) and (pointer: fine) {
   html {
     cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3v18.5l5-4.6 3.3 7.4 3.4-1.5-3.3-7.3H19z' fill='%231f55f5' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3v18.5l5-4.6 3.3 7.4 3.4-1.5-3.3-7.3H19z' fill='%237da2ff' stroke='%23050b22' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
         4 3,
       auto;
   }
@@ -436,19 +392,6 @@ dialog.contact-dialog[open]::backdrop {
   label[for],
   [role="tab"],
   [role="button"] {
-    cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3v18.5l5-4.6 3.3 7.4 3.4-1.5-3.3-7.3H19z' fill='%231f55f5' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='21.5' cy='21.5' r='4' fill='%231f55f5' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E")
-        4 3,
-      pointer;
-  }
-
-  html[data-theme="dark"] {
-    cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3v18.5l5-4.6 3.3 7.4 3.4-1.5-3.3-7.3H19z' fill='%237da2ff' stroke='%23050b22' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
-        4 3,
-      auto;
-  }
-  html[data-theme="dark"] :is(a, button, summary, select, label[for], [role="tab"], [role="button"]) {
     cursor:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3v18.5l5-4.6 3.3 7.4 3.4-1.5-3.3-7.3H19z' fill='%237da2ff' stroke='%23050b22' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='21.5' cy='21.5' r='4' fill='%237da2ff' stroke='%23050b22' stroke-width='1.6'/%3E%3C/svg%3E")
         4 3,
@@ -463,20 +406,8 @@ dialog.contact-dialog[open]::backdrop {
   }
 }
 
-/* Secondary WhatsApp button: soft fill, no outline stroke */
+/* Secondary WhatsApp button: frosted fill, no outline stroke */
 .btn-whatsapp {
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 8px 24px -12px rgba(15, 23, 42, 0.28);
-  backdrop-filter: blur(8px);
-}
-.btn-whatsapp:hover {
-  background: #e9f8ef;
-}
-[data-theme="dark"] .btn-whatsapp {
   background: rgba(255, 255, 255, 0.07);
   color: #f1f4fb;
   box-shadow:
@@ -484,29 +415,56 @@ dialog.contact-dialog[open]::backdrop {
     0 8px 24px -12px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
 }
-[data-theme="dark"] .btn-whatsapp:hover {
+.btn-whatsapp:hover {
   background: rgba(37, 211, 102, 0.16);
 }
 
-/* Header call button: round, soft fill, no stroke (matches .btn-whatsapp) */
+/* Header call button: round, frosted, no stroke (matches .btn-whatsapp) */
 .call-btn {
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 6px 18px -10px rgba(15, 23, 42, 0.3);
-}
-.call-btn:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-[data-theme="dark"] .call-btn {
   background: rgba(255, 255, 255, 0.07);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 6px 18px -10px rgba(0, 0, 0, 0.6);
 }
-[data-theme="dark"] .call-btn:hover {
+.call-btn:hover {
   background: rgba(125, 162, 255, 0.16);
   color: #b3c5ff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Light sections inside the dark page. Re-scopes the tokens, so every */
+/* component in the section (text, buttons, fields, FAQ) turns light.  */
+/* ------------------------------------------------------------------ */
+.section-light {
+  --bg: #f5f7fb;
+  --bg-alt: #edf1f7;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #1f55f5;
+  --accent-hover: #1643c8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6edfe;
+  --link: #1f55f5;
+  --ok: #047857;
+  --ok-soft: #dff3e9;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --highlight: #1f55f5;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: light;
+}
+.section-light .btn-whatsapp {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 8px 24px -12px rgba(15, 23, 42, 0.28);
+}
+.section-light .btn-whatsapp:hover {
+  background: #e9f8ef;
 }

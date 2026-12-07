@@ -1,7 +1,7 @@
 import { DarkLanding } from "@/components/landing/dark/DarkLanding";
 import { pageMetadata } from "@/lib/metadata";
 
-// Home page: the dark landing. The light variant is kept at /landing-light.
+// Home page.
 export const metadata = pageMetadata({
   title: "FBR Digital Invoicing, ERP & Billing Software | Mustaza",
   description:

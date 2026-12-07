@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/brand/Logo";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
+import { WhatsAppIcon } from "@/components/icons";
 import { offices, services, site } from "@/content/site";
 import { mailHref, telHref, whatsappUrl } from "@/lib/whatsapp";
 
@@ -30,8 +31,8 @@ export function Footer() {
               <ContactTrigger intent="callback" source="footer" className="btn btn-primary">
                 Request a callback
               </ContactTrigger>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-on-navy">
-                WhatsApp us
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+                <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> WhatsApp us
               </a>
             </div>
           </div>
