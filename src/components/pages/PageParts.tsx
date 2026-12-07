@@ -102,10 +102,20 @@ export function CtaPanel({
   return (
     <section className="py-20 sm:py-24">
       <div className="container-x">
-        <div className="relative overflow-hidden bg-navy p-8 text-on-navy sm:p-14">
-          <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute -bottom-20 -right-16 h-96 w-96 text-white/[0.04]">
-            <path d="M0 400 V170 C0 110 40 78 95 58 C140 42 170 28 200 0 C230 28 260 42 305 58 C360 78 400 110 400 170 V400 Z" fill="currentColor" />
-          </svg>
+        <div
+          data-reveal=""
+          className="relative overflow-hidden rounded-[24px] p-8 text-on-navy shadow-[0_30px_80px_-30px_rgba(31,85,245,0.45)] sm:p-14"
+          style={{ background: "linear-gradient(135deg, #0a1538 0%, #102463 45%, #1a44c8 80%, #2f63ff 100%)" }}
+        >
+          {/* soft light in the far corner and a faint sheen along the top edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(45% 70% at 100% 100%, rgba(125,162,255,0.35), transparent 70%), linear-gradient(180deg, rgba(255,255,255,0.06), transparent 30%)",
+            }}
+          />
           <div className="relative max-w-3xl">
             <h2 className="text-3xl text-white sm:text-5xl">{title}</h2>
             <p className="mt-5 text-lg text-on-navy-muted">{text}</p>
