@@ -118,6 +118,7 @@ export const services: Service[] = [
     overview:
       "Easy Invoicing gives retailers, distributors and service firms fast counter billing, customer ledgers and WhatsApp invoices, with FBR and SRB reporting built in. Try it free for 30 days.",
     features: [
+      { title: "Everything on one page", desc: "Add a new customer or item right from the invoice screen. No switching between screens." },
       { title: "Point-of-sale and wholesale billing", desc: "Barcode scanning, quick search, item packing units and instant invoice printing on thermal, A4 or A5." },
       { title: "Customer and supplier ledgers", desc: "Running balances, ageing reports, debit and credit notes, and payment receipts with bank reconciliation." },
       { title: "Invoices and statements on WhatsApp", desc: "Send customer statements and invoice links to WhatsApp in one click." },

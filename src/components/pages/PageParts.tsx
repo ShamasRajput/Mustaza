@@ -3,6 +3,8 @@ import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import type { ContactIntent } from "@/components/contact/ContactModalProvider";
 import { WhatsAppIcon } from "@/components/icons";
 import { whatsappUrlFor } from "@/lib/whatsapp";
+import type { Media } from "@/content/media";
+import { HeroMedia } from "./HeroMedia";
 
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
@@ -37,7 +39,9 @@ export function PageHero({
   intent = "review",
   primaryLabel = "Book a free review",
   source,
+  media,
 }: {
+  media?: Media;
   crumbs: { label: string; href?: string }[];
   eyebrow: string;
   title: string;
@@ -61,22 +65,27 @@ export function PageHero({
       />
       <div className="container-x relative pb-16 pt-10 sm:pb-20 sm:pt-12">
         <Breadcrumbs items={crumbs} />
-        <p className="eyebrow rise mt-10">{eyebrow}</p>
-        <h1 className="rise mt-4 max-w-4xl text-4xl [--d:80ms] sm:text-5xl lg:text-6xl">{title}</h1>
-        <p className="rise mt-6 max-w-3xl text-lg text-muted [--d:180ms] sm:text-xl">{lead}</p>
-        {meta && <div className="rise mt-6 max-w-3xl font-mono text-xs leading-relaxed text-muted [--d:240ms]">{meta}</div>}
-        <div className="rise mt-9 flex flex-col gap-3 [--d:300ms] sm:flex-row">
-          <ContactTrigger intent={intent} service={service} source={source} className="btn btn-primary">
-            {primaryLabel} <span className="arrow" aria-hidden="true">→</span>
-          </ContactTrigger>
-          <a
-            href={whatsappUrlFor(service ?? "your services")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-whatsapp"
-          >
-            <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
-          </a>
+        <div className={media ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]" : ""}>
+          <div>
+            <p className="eyebrow rise mt-10">{eyebrow}</p>
+            <h1 className={`rise mt-4 max-w-4xl text-4xl [--d:80ms] sm:text-5xl ${media ? "lg:text-[3.4rem]" : "lg:text-6xl"}`}>{title}</h1>
+            <p className="rise mt-6 max-w-3xl text-lg text-muted [--d:180ms] sm:text-xl">{lead}</p>
+            {meta && <div className="rise mt-6 max-w-3xl font-mono text-xs leading-relaxed text-muted [--d:240ms]">{meta}</div>}
+            <div className="rise mt-9 flex flex-col gap-3 [--d:300ms] sm:flex-row">
+              <ContactTrigger intent={intent} service={service} source={source} className="btn btn-primary">
+                {primaryLabel} <span className="arrow" aria-hidden="true">→</span>
+              </ContactTrigger>
+              <a
+                href={whatsappUrlFor(service ?? "your services")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp"
+              >
+                <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
+              </a>
+            </div>
+          </div>
+          {media && <HeroMedia media={media} eager className="panel-in [--d:250ms] lg:mt-10" />}
         </div>
       </div>
     </section>

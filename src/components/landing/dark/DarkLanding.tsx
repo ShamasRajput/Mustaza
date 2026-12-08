@@ -9,13 +9,17 @@ import { TransmissionLog } from "@/components/visuals/TransmissionLog";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { JurisdictionSwitcher } from "./JurisdictionSwitcher";
 import { ServiceExplorer } from "./ServiceExplorer";
+import { OnePageShowcase } from "@/components/landing/OnePageShowcase";
+import { HeroMedia } from "@/components/pages/HeroMedia";
+import Image from "next/image";
+import { photos, screens } from "@/content/media";
+import { PhotoBand } from "@/components/visuals/PhotoBand";
 import {
   facts,
   fbrSources,
   integrationSteps,
   landingFaqs,
   offices,
-  principles,
   reasons,
   services,
   site,
@@ -35,12 +39,14 @@ export function DarkLanding() {
       <HeroSection />
       <JurisdictionSection />
       <ServicesSection />
+      <OnePageSection />
+      <GrowthBand />
       <BenefitsSection />
       <ProcessSection />
       <TrustSection />
       <FAQSection />
       <FinalConversion />
-      <FaqJsonLd faqs={landingFaqs} />
+      <FaqJsonLd faqs={landingFaqs.slice(0, 4)} />
     </>
   );
 }
@@ -71,8 +77,8 @@ function HeroSection() {
             <span className="rise mt-1 block [--d:180ms] sm:whitespace-nowrap"><span className="text-sheen text-highlight">Stay tax&#8209;ready.</span></span>
           </h1>
           <p className="rise mt-7 max-w-[34rem] text-lg leading-relaxed text-muted [--d:280ms] sm:text-xl">
-            Accounting, billing, ERP and HR software that reports every invoice to FBR, SRB or the UAE FTA as you
-            sell. Set up for you, trained in Urdu and English, supported on WhatsApp.
+            Billing and ERP software that reports every invoice to FBR, SRB or the UAE FTA. We set it up and support
+            you.
           </p>
           <div className="rise mt-9 flex flex-col gap-3 [--d:380ms] sm:flex-row">
             <ContactTrigger intent="review" source="hero-dark" className="btn btn-primary text-base">
@@ -118,7 +124,6 @@ function HeroSection() {
             <div key={f.label} data-reveal="" style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className={`pr-4 ${i % 2 === 1 ? "border-l border-line pl-5 lg:pl-8" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-8" : ""}`}>
               <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.03em] text-highlight">{f.label}</dt>
               <dd className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">{f.value}</dd>
-              <dd className="mt-1 text-sm text-muted">{f.detail}</dd>
             </div>
           ))}
         </dl>
@@ -136,15 +141,14 @@ function JurisdictionSection() {
         <div className="max-w-3xl">
           <Kicker>Who do you report to?</Kicker>
           <h2 data-reveal="" id="jur-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-            One business, up to three tax authorities. We connect all of them.
+            Three tax authorities. One setup.
           </h2>
         </div>
         <div data-reveal="" className="mt-14">
           <JurisdictionSwitcher />
         </div>
         <p className="mt-12 max-w-3xl font-mono text-xs leading-relaxed text-muted">
-          Pakistan sources: {fbrSources} Rules change through official notifications; confirm your liability with
-          FBR/SRB or your tax adviser.
+          Sources: {fbrSources} Confirm your liability with FBR/SRB or your tax adviser.
         </p>
       </div>
     </section>
@@ -174,6 +178,58 @@ function ServicesSection() {
   );
 }
 
+function OnePageSection() {
+  return (
+    <section id="one-page" aria-labelledby="onepage-title" className="relative overflow-hidden py-20 sm:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-1/4 h-[520px] w-[520px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(circle, rgba(61,107,255,0.22), transparent 65%)" }}
+      />
+      <div className="container-x relative">
+        <div className="max-w-3xl">
+          <Kicker>Easy Invoicing</Kicker>
+          <h2 data-reveal="" id="onepage-title" className="mt-5 text-4xl text-ink sm:text-5xl">
+            One page. No screen-hopping.
+          </h2>
+          <p data-reveal="" className="mt-5 text-lg text-muted">
+            Add a new customer or item without leaving the invoice.
+          </p>
+        </div>
+        <div data-reveal="" className="mt-12">
+          <OnePageShowcase />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function GrowthBand() {
+  return (
+    <PhotoBand image={photos.checkoutPos} position="50% 28%" labelledBy="growth-title" className="py-32 sm:py-48">
+      <div className="container-x">
+        <div className="max-w-xl">
+          <Kicker>Grows with you</Kicker>
+          <h2 data-reveal="" id="growth-title" className="mt-5 text-4xl text-white sm:text-[3.4rem] sm:leading-[1.05]">
+            From one counter to every branch.
+          </h2>
+          <p data-reveal="" className="mt-5 text-lg text-white/80">
+            Same software, same FBR connection. No per-user licence fees.
+          </p>
+          <div data-reveal="" className="mt-9 flex flex-wrap gap-3">
+            <ContactTrigger intent="trial" source="growth-band" className="btn btn-primary">
+              Start a 30-day free trial <span className="arrow" aria-hidden="true">→</span>
+            </ContactTrigger>
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+              <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </PhotoBand>
+  );
+}
+
 /* ---------------- Trust ---------------- */
 
 function BenefitsSection() {
@@ -187,8 +243,18 @@ function BenefitsSection() {
       <div className="container-x relative">
         <Kicker>Why businesses choose Mustaza</Kicker>
         <h2 data-reveal="" id="why-title" className="mt-5 max-w-4xl text-4xl text-ink sm:text-[3.4rem]">
-          Engineers who answer the phone, software that keeps working when the internet doesn&apos;t.
+          Engineers who pick up. Software that works offline.
         </h2>
+        <div data-reveal="" className="relative mt-12 overflow-hidden rounded-[20px] ring-1 ring-white/10">
+          <Image
+            src={photos.supportTeam}
+            alt="Two colleagues with headsets working at a desk"
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            placeholder="blur"
+            className="aspect-[16/9] w-full object-cover object-[50%_35%] sm:aspect-[21/8]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,11,34,0.55),transparent_55%)]" />
+        </div>
         <ol className="mt-16 grid gap-y-12 md:grid-cols-2 md:gap-x-16">
           {reasons.map((r, i) => (
             <Reveal as="li" key={r.title} delay={i * 90} className={`flex gap-6 ${i % 2 === 1 ? "md:translate-y-14" : ""}`}>
@@ -224,13 +290,15 @@ function ProcessSection() {
           <h2 data-reveal="" id="process-title" className="mt-5 text-4xl text-ink sm:text-5xl">
             Four steps. Usually one day for FBR.
           </h2>
-          <p className="mt-6 text-lg text-muted">
-            Most businesses are live the same day once FBR credentials are ready. Larger ERPNext projects with
-            custom workflows get a written timeline before we start.
-          </p>
           <ContactTrigger intent="review" source="process-dark" className="btn btn-primary mt-9">
             Book step one <span className="arrow" aria-hidden="true">→</span>
           </ContactTrigger>
+          <figure data-reveal="" className="mt-12">
+            <HeroMedia
+              media={{ kind: "screen", image: screens.invoiceList, alt: "Invoice list showing FBR status Sent Successfully", label: "Easy Invoicing · Invoice list" }}
+            />
+            <figcaption className="mt-3 font-mono text-xs text-muted">After go-live: every invoice tracked to FBR.</figcaption>
+          </figure>
         </div>
         <ol className="relative border-l border-line pl-10">
           {integrationSteps.map((s, i) => (
@@ -262,24 +330,27 @@ function TrustSection() {
             <h2 data-reveal="" id="trust-title" className="mt-5 text-4xl text-ink sm:text-5xl">
               We don&apos;t name clients. We show you the system.
             </h2>
-            <p className="mt-6 text-lg text-muted">{principles[3].desc}</p>
+            <p className="mt-6 text-lg text-muted">Client data stays confidential. Book a live demo instead.</p>
             <ContactTrigger intent="demo" source="trust-dark" className="btn btn-primary mt-9">
               Request a live demo
             </ContactTrigger>
           </div>
           <div data-reveal="" className="grid gap-px overflow-hidden rounded-brand-lg border border-line bg-line sm:grid-cols-2">
             {offices.map((o) => (
-              <div key={o.city} className="bg-surface p-8 transition-colors duration-300 hover:bg-surface-2">
-                <p className="font-mono text-[11px] uppercase tracking-wide text-muted">{o.country}</p>
-                <p className="mt-2 font-display text-3xl font-bold text-ink">{o.city}</p>
-                <p className="mt-4 text-ink">{o.address}</p>
-                <p className="mt-3 text-sm text-muted">{o.note}</p>
-              </div>
-            ))}
-            {principles.slice(0, 2).map((p) => (
-              <div key={p.title} className="bg-surface p-8 transition-colors duration-300 hover:bg-surface-2">
-                <p className="font-display text-xl font-bold text-ink">{p.title}</p>
-                <p className="mt-2 text-sm text-muted">{p.desc}</p>
+              <div key={o.city} className="group relative min-h-[240px] overflow-hidden bg-surface p-8">
+                <Image
+                  src={o.city === "London" ? photos.london : photos.karachi}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 320px, 100vw"
+                  className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,23,57,0.05),rgba(12,23,57,0.85)_85%)]" />
+                <div className="relative flex h-full flex-col justify-end">
+                  <p className="font-mono text-[11px] uppercase tracking-wide text-white/70">{o.country}</p>
+                  <p className="mt-2 font-display text-3xl font-bold text-white">{o.city}</p>
+                  <p className="mt-3 text-white/85">{o.address}</p>
+                </div>
               </div>
             ))}
             <div className="bg-surface p-8 sm:col-span-2">
@@ -309,8 +380,8 @@ function FAQSection() {
           </ContactTrigger>
         </div>
         <div data-reveal="" className="mt-12 grid gap-x-14 md:grid-cols-2">
-          <FaqList faqs={landingFaqs.slice(0, 3)} />
-          <FaqList faqs={landingFaqs.slice(3)} className="md:border-t" />
+          <FaqList faqs={landingFaqs.slice(0, 2)} />
+          <FaqList faqs={landingFaqs.slice(2, 4)} className="md:border-t" />
         </div>
       </div>
     </section>
@@ -321,14 +392,15 @@ function FAQSection() {
 
 function FinalConversion() {
   return (
-    <section id="contact" aria-labelledby="final-title" className="relative overflow-hidden pb-24 pt-8 sm:pb-32">
+    <section id="contact" aria-labelledby="final-title" className="relative isolate overflow-hidden py-24 sm:py-32">
+      <Image src={photos.karachi} alt="" fill sizes="100vw" placeholder="blur" className="-z-20 object-cover" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
-        style={{ background: "radial-gradient(60% 70% at 50% 100%, rgba(79,123,255,0.10), transparent 70%)" }}
+        className="absolute inset-0 -z-10"
+        style={{ background: "linear-gradient(180deg, rgba(5,11,34,0.92), rgba(5,11,34,0.55) 40%, rgba(5,11,34,0.85))" }}
       />
       <div className="container-x relative">
-        <div data-reveal="" className="grid overflow-hidden rounded-[28px] border border-line-strong/50 bg-surface lg:grid-cols-[0.9fr_1.1fr]">
+        <div data-reveal="" className="grid overflow-hidden rounded-[28px] border border-white/15 bg-surface/85 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] backdrop-blur-md lg:grid-cols-[0.9fr_1.1fr]">
           <div className="relative flex flex-col justify-between gap-10 border-b border-line p-8 sm:p-12 lg:border-b-0 lg:border-r">
             <div>
               <Kicker>Talk to us</Kicker>
@@ -336,8 +408,7 @@ function FinalConversion() {
                 Get a personalised plan for your business
               </h2>
               <p className="mt-5 text-lg text-muted">
-                Tell us what you sell and how you bill. An engineer replies {site.responseTime} with the route,
-                the timeline and a written price.
+                An engineer replies {site.responseTime} with a route and a written price.
               </p>
             </div>
             <div className="space-y-4">

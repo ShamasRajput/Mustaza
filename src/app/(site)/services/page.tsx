@@ -1,6 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { CtaPanel, PageHero } from "@/components/pages/PageParts";
+import { pageMedia, photos } from "@/content/media";
+import { PhotoBand } from "@/components/visuals/PhotoBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { services } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -16,6 +19,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        media={pageMedia["/services"]}
         crumbs={[{ label: "Services" }]}
         eyebrow="Software solutions"
         title="Everything you need to run your business and stay compliant"
@@ -27,8 +31,27 @@ export default function ServicesPage() {
       <section className="py-20 sm:py-24">
         <div className="container-x">
           <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
-            {services.map((s, i) => (
+            {services.map((s, i) => {
+              const media = pageMedia[s.href];
+              return (
               <Reveal as="li" key={s.slug} delay={(i % 2) * 80} className="flex flex-col bg-surface p-8 sm:p-10">
+                {media && (
+                  <Link
+                    href={s.href}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className={`group relative -mx-8 -mt-8 mb-8 block overflow-hidden sm:-mx-10 sm:-mt-10 ${media.kind === "screen" ? "bg-white" : ""}`}
+                  >
+                    <Image
+                      src={media.image}
+                      alt=""
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      placeholder="blur"
+                      className={`aspect-[16/8] w-full transition-transform duration-700 group-hover:scale-[1.03] ${media.kind === "screen" ? "object-cover object-left-top" : "object-cover"}`}
+                    />
+                    <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(12,23,57,0.6))]" />
+                  </Link>
+                )}
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="font-mono text-sm text-muted">0{i + 1}</span>
                   <span className="eyebrow">{s.badge}</span>
@@ -48,10 +71,24 @@ export default function ServicesPage() {
                   </ContactTrigger>
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </ul>
         </div>
       </section>
+      <PhotoBand image={photos.training} position="50% 40%" labelledBy="training-title" className="py-24 sm:py-36">
+        <div className="container-x">
+          <div className="max-w-xl">
+            <p className="eyebrow">Set up for you</p>
+            <h2 data-reveal="" id="training-title" className="mt-4 text-4xl text-white sm:text-5xl">
+              Trained in Urdu and English.
+            </h2>
+            <p data-reveal="" className="mt-5 text-lg text-white/80">
+              On site in Karachi, remote anywhere. Your team is ready on day one.
+            </p>
+          </div>
+        </div>
+      </PhotoBand>
       <CtaPanel
         title="Not sure where to start?"
         text="Tell us how you bill today. We'll recommend Easy Invoicing, ERPNext or a connector for your existing software, with a free 30-day trial."

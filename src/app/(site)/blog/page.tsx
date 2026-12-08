@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CtaPanel, PageHero } from "@/components/pages/PageParts";
+import { pageMedia } from "@/content/media";
 import { posts } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,6 +15,7 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
+        media={pageMedia["/blog"]}
         crumbs={[{ label: "Guides" }]}
         eyebrow="Knowledge base"
         title="Regulatory and software guides"

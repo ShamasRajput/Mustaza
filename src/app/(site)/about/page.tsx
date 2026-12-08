@@ -1,5 +1,6 @@
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { CtaPanel, PageHero, SectionTitle } from "@/components/pages/PageParts";
+import { pageMedia } from "@/content/media";
 import { Reveal } from "@/components/ui/Reveal";
 import { offices, principles, stack } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -16,6 +17,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        media={pageMedia["/about"]}
         crumbs={[{ label: "About" }]}
         eyebrow="Engineering company"
         title="Software engineers in Karachi and London"

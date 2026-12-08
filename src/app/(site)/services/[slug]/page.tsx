@@ -4,8 +4,12 @@ import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { CtaPanel, PageHero, SectionTitle } from "@/components/pages/PageParts";
 import { FaqList } from "@/components/ui/FaqList";
 import { Reveal } from "@/components/ui/Reveal";
+import { OnePageShowcase } from "@/components/landing/OnePageShowcase";
 import { FaqJsonLd, ServiceJsonLd } from "@/components/seo/JsonLd";
 import { serviceBySlug, services } from "@/content/site";
+import { pageGallery, pageMedia, processMedia } from "@/content/media";
+import { ScreenGallery } from "@/components/pages/ScreenGallery";
+import { HeroMedia } from "@/components/pages/HeroMedia";
 import { pageMetadata } from "@/lib/metadata";
 
 // UAE e-invoicing has its own page at /dubai-e-invoicing (see redirects).
@@ -40,6 +44,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         intent="service"
         primaryLabel={`Discuss ${s.name}`}
         source={`page:${s.href}`}
+        media={pageMedia[s.href]}
       />
 
       <section className="py-20 sm:py-24">
@@ -56,6 +61,21 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
+      {s.slug === "accounting-billing" && (
+        <section aria-label="Invoice, customer and item on one page" className="border-t border-line py-20 sm:py-24">
+          <div className="container-x">
+            <SectionTitle eyebrow="See it" title="Invoice, customer and item on one page" />
+            <div data-reveal="" className="mt-12">
+              <OnePageShowcase />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {pageGallery[s.href] && (
+        <ScreenGallery eyebrow="Inside the software" title={`More of ${s.name}`} items={pageGallery[s.href]} />
+      )}
+
       <section className="border-y border-line bg-surface py-20 sm:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
@@ -63,6 +83,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <ContactTrigger intent="trial" service={s.name} source={`page:${s.href}:process`} className="btn btn-primary mt-8">
               Start a free 30-day trial
             </ContactTrigger>
+            {processMedia[s.slug] && <HeroMedia media={processMedia[s.slug]} className="mt-10" />}
           </div>
           <ol className="border-t-2 border-line-strong">
             {s.process.map((p, i) => (

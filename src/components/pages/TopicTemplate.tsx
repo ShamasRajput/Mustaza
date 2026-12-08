@@ -3,6 +3,8 @@ import { FaqList } from "@/components/ui/FaqList";
 import { Reveal } from "@/components/ui/Reveal";
 import { FaqJsonLd, ServiceJsonLd } from "@/components/seo/JsonLd";
 import type { TopicPage } from "@/content/site";
+import { pageGallery, pageMedia } from "@/content/media";
+import { ScreenGallery } from "./ScreenGallery";
 import { CtaPanel, PageHero, SectionTitle } from "./PageParts";
 
 /** Shared layout for the FBR / SRB / UAE compliance pages. */
@@ -17,6 +19,7 @@ export function TopicTemplate({ page }: { page: TopicPage }) {
         lead={page.lead}
         service={page.enquiryService}
         source={source}
+        media={pageMedia[page.path]}
         meta={
           (page.updated || page.sources) && (
             <>
@@ -49,6 +52,10 @@ export function TopicTemplate({ page }: { page: TopicPage }) {
           </ContactTrigger>
         </div>
       </section>
+
+      {pageGallery[page.path] && (
+        <ScreenGallery eyebrow="See it working" title="Inside Easy Invoicing" items={pageGallery[page.path]} />
+      )}
 
       {page.secondary && (
         <section className="border-y border-line bg-surface py-20 sm:py-24">

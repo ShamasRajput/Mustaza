@@ -9,9 +9,8 @@ const TABS = [
     label: "FBR",
     region: "Pakistan · goods",
     heading: "Federal Board of Revenue",
-    who: "Manufacturers, importers, distributors, wholesalers and retailers registered for sales tax.",
     needs: ["Every invoice reported in real time", "IRN returned per invoice", "Scannable QR printed on the invoice", "Offline queue that syncs on reconnect"],
-    route: "Easy Invoicing or ERPNext with FBR built in, or your existing software connected via the FBR invoice API.",
+    route: "Easy Invoicing, ERPNext, or your current software connected to FBR.",
     service: "FBR digital invoicing",
   },
   {
@@ -19,9 +18,8 @@ const TABS = [
     label: "SRB",
     region: "Sindh · services",
     heading: "Sindh Revenue Board",
-    who: "Restaurants, banquet halls, hotels, IT firms and other notified service providers in Sindh.",
     needs: ["Service invoices reported to SRB", "SRB verification code on each receipt", "Correct Sindh tariff codes"],
-    route: "SRB POS and e-invoicing integration, with dual FBR + SRB reporting if you sell goods and services.",
+    route: "SRB POS integration, plus FBR if you also sell goods.",
     service: "SRB integration",
   },
   {
@@ -29,9 +27,8 @@ const TABS = [
     label: "UAE FTA",
     region: "UAE · VAT-registered",
     heading: "UAE Federal Tax Authority",
-    who: "VAT-registered UAE businesses, mainland and free zone (DMCC, JAFZA, DAFZA, DIFC), per the FTA/MoF rollout.",
     needs: ["Peppol PINT UAE invoices (UBL 2.1 XML)", "Exchange through an Accredited Service Provider", "5% VAT handled correctly", "Arabic and English invoice output"],
-    route: "ERPNext UAE e-invoicing, Easy Invoicing for retail, or middleware for your current system.",
+    route: "ERPNext, Easy Invoicing, or middleware for your current system.",
     service: "UAE e-invoicing",
   },
 ] as const;
@@ -91,9 +88,7 @@ export function JurisdictionSwitcher() {
       >
         <div>
           <h3 className="text-3xl sm:text-4xl">{tab.heading}</h3>
-          <p className="mt-4 text-lg text-muted">{tab.who}</p>
-          <p className="mt-6 text-ink">
-            <span className="font-mono text-xs uppercase tracking-wide text-highlight">Our route · </span>
+          <p className="mt-5 text-muted">
             {tab.route}
           </p>
           <ContactTrigger

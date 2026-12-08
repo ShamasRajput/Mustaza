@@ -79,3 +79,12 @@ Components, and `source` records which CTA opened the form (it's included in ERP
   Real office/team photos would strengthen the About and trust sections.
 - **Testimonials/logos:** intentionally absent (the About page says logos aren't published without consent).
   Add them only with client permission.
+
+## Images
+
+- `src/assets/screens/`: real Easy Invoicing screenshots (test data only). They are cropped to the form, with the pointer and the logged-in user removed and the NTN/CNIC column blurred.
+- `src/assets/photos/`: stock photos under the free Unsplash and Pexels licences (commercial use allowed, no attribution required). Brand marks are removed on `restaurant-pos.jpg` and blurred on `factory-karachi.jpg`.
+  - Unsplash: APW4dNHPxJs (retail-counter), uZF3nuUiGUk (karachi-night), 44uURXJjoE4 (london-night), DcyL0IoCY0A (dubai)
+  - Pexels: 4199490 (checkout-pos), 7983551 (erp-install), 36706460 (developer), 32972129 (factory-karachi), 12935084 (restaurant-pos), 8867628 (support-team), 34221175 (training), 7688524 (accounting)
+- Each page's header image, the "How we deliver" photos (`processMedia`) and the screenshot galleries (`pageGallery`) are all set in `src/content/media.ts`.
+- The portal screenshots (`excel-uploader`, `bulk-report`) have the user avatar removed. `erpnext-sales-invoice` is cropped to leave out the avatar rail.

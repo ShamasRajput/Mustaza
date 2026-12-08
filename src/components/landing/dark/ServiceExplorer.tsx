@@ -3,7 +3,9 @@
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
+import Image from "next/image";
 import type { Service } from "@/content/site";
+import { pageMedia } from "@/content/media";
 
 /**
  * Master–detail service explorer for the dark landing page: vertical tabs
@@ -88,16 +90,27 @@ export function ServiceExplorer({ services }: { services: Service[] }) {
 }
 
 function ServiceDetail({ service, compact }: { service: Service; compact?: boolean }) {
+  const media = pageMedia[service.href];
   return (
     <div>
+      {media && (
+        <div className={`relative mb-7 overflow-hidden rounded-[14px] ring-1 ring-line ${media.kind === "screen" ? "bg-white" : ""}`}>
+          <Image
+            key={service.slug}
+            src={media.image}
+            alt={media.alt}
+            sizes="(min-width: 1024px) 640px, 100vw"
+            placeholder="blur"
+            className={`panel-in aspect-[16/7] w-full ${media.kind === "screen" ? "object-cover object-top" : "object-cover"}`}
+          />
+        </div>
+      )}
       <p className="font-mono text-xs uppercase tracking-wide text-highlight">{service.badge}</p>
       {!compact && <h3 className="mt-3 text-3xl">{service.title}</h3>}
-      <p className="mt-4 text-muted">{service.overview}</p>
-      <ul className={`mt-7 grid gap-x-8 gap-y-5 ${compact ? "" : "sm:grid-cols-2"}`}>
+      <ul className={`mt-6 grid gap-x-8 gap-y-3 ${compact ? "" : "sm:grid-cols-2"}`}>
         {service.features.map((f) => (
           <li key={f.title} className="border-l border-highlight/50 pl-4">
             <p className="font-semibold">{f.title}</p>
-            <p className="mt-1 text-sm text-muted">{f.desc}</p>
           </li>
         ))}
       </ul>
