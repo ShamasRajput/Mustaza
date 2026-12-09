@@ -101,7 +101,7 @@ function ServiceDetail({ service, compact }: { service: Service; compact?: boole
             alt={media.alt}
             sizes="(min-width: 1024px) 640px, 100vw"
             placeholder="blur"
-            className={`panel-in aspect-[16/7] w-full ${media.kind === "screen" ? "object-cover object-top" : "object-cover"}`}
+            className={`panel-in aspect-[16/7] w-full ${media.kind === "photo" ? "object-cover" : "object-cover object-top"}`}
           />
         </div>
       )}

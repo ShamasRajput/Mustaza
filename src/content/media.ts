@@ -1,14 +1,9 @@
 import type { StaticImageData } from "next/image";
-import invoiceSubmitted from "@/assets/screens/invoice-submitted.webp";
-import invoiceList from "@/assets/screens/invoice-list.webp";
-import itemPicker from "@/assets/screens/item-picker.webp";
 import excelUploader from "@/assets/screens/excel-uploader.webp";
 import bulkReport from "@/assets/screens/bulk-report.webp";
 import saleTypes from "@/assets/screens/sale-types.webp";
 import quickSearch from "@/assets/screens/quick-search.webp";
-import erpnextSalesInvoice from "@/assets/screens/erpnext-sales-invoice.webp";
 import retailCounter from "@/assets/photos/retail-counter.jpg";
-import checkoutPos from "@/assets/photos/checkout-pos.jpg";
 import erpInstall from "@/assets/photos/erp-install.jpg";
 import developer from "@/assets/photos/developer.jpg";
 import factory from "@/assets/photos/factory-karachi.jpg";
@@ -19,51 +14,57 @@ import karachi from "@/assets/photos/karachi-night.jpg";
 import london from "@/assets/photos/london-night.jpg";
 import dubai from "@/assets/photos/dubai.jpg";
 import accounting from "@/assets/photos/accounting.jpg";
+import easyInvoicing from "@/assets/mockups/easy-invoicing.webp";
+import erpnextDashboard from "@/assets/mockups/erpnext-dashboard.webp";
+import fbrVsSrb from "@/assets/mockups/fbr-vs-srb.webp";
+import fbrInvoice from "@/assets/mockups/fbr-invoice.webp";
+import hrPayroll from "@/assets/mockups/hr-payroll.webp";
+import srbPos from "@/assets/mockups/srb-pos.webp";
+import uaeEInvoicing from "@/assets/mockups/uae-e-invoicing.webp";
 
 /**
  * Header images for inner pages, keyed by path.
  * "screen" = real Easy Invoicing screenshot (test data only), shown in a
  * browser frame. "photo" = licensed stock photo (Unsplash / Pexels licence).
+ * "graphic" = product mockup supplied by Mustaza, shown at its own aspect ratio.
  */
 export type Media = {
-  kind: "screen" | "photo";
+  kind: "screen" | "photo" | "graphic";
   image: StaticImageData;
   alt: string;
   /** Browser-bar label for screens, small caption for photos */
   label?: string;
 };
 
-export const screens = { invoiceSubmitted, invoiceList, itemPicker, excelUploader, bulkReport, saleTypes, quickSearch, erpnextSalesInvoice };
-export const photos = { retailCounter, checkoutPos, erpInstall, developer, factory, restaurant, supportTeam, training, karachi, london, dubai, accounting };
+export const screens = { excelUploader, bulkReport, saleTypes, quickSearch };
+export const photos = { retailCounter, erpInstall, developer, factory, restaurant, supportTeam, training, karachi, london, dubai, accounting };
+
+export const mockups = { easyInvoicing, erpnextDashboard, fbrVsSrb, fbrInvoice, hrPayroll, srbPos, uaeEInvoicing };
+
+const graphic = (image: StaticImageData, alt: string): Media => ({ kind: "graphic", image, alt });
 
 const photo = (image: StaticImageData, alt: string, label?: string): Media => ({ kind: "photo", image, alt, label });
 
 export const pageMedia: Record<string, Media> = {
-  "/fbr-digital-invoicing": {
-    kind: "screen",
-    image: invoiceSubmitted,
-    alt: "Submitted FBR digital invoice in Easy Invoicing with tax summary and Send to FBR button",
-    label: "Easy Invoicing · FBR DI Invoice",
-  },
-  "/fbr-invoice-api": {
-    kind: "screen",
-    image: invoiceList,
-    alt: "Invoice list in Easy Invoicing showing FBR status Sent Successfully for submitted invoices",
-    label: "Easy Invoicing · Invoice list",
-  },
-  "/services/accounting-billing": {
-    kind: "screen",
-    image: itemPicker,
-    alt: "Easy Invoicing invoice with buyer details auto-filled and the item picker showing HS codes",
-    label: "Easy Invoicing · New invoice",
-  },
+  "/fbr-digital-invoicing": graphic(
+    fbrInvoice,
+    "Sample FBR digital tax invoice with seller and buyer registration numbers, line items, sales tax and the FBR QR code",
+  ),
+  "/fbr-invoice-api": graphic(
+    easyInvoicing,
+    "Mustaza Easy Invoicing sales invoice list with customers, amounts and paid or unpaid status",
+  ),
+  "/services/accounting-billing": graphic(
+    easyInvoicing,
+    "Mustaza Easy Invoicing sales invoice list with customers, amounts and paid or unpaid status",
+  ),
   "/fbr-pos-integration": photo(retailCounter, "Shopkeeper behind the counter of a South Asian retail shop", "Retail counters"),
-  "/fbr-srb": photo(restaurant, "Restaurant counter with an ordering screen", "Goods + services"),
-  "/services/srb-integration": photo(restaurant, "Restaurant counter with an ordering screen", "Sindh services"),
-  "/dubai-e-invoicing": photo(dubai, "Downtown Dubai skyline at blue hour", "UAE e-invoicing"),
+  "/fbr-srb": graphic(fbrVsSrb, "FBR integrated invoice and SRB integrated POS receipt side by side, each verified and synced"),
+  "/services/srb-integration": graphic(srbPos, "Mustaza ERPNext point of sale with checkout cart and an SRB integrated invoice receipt"),
+  "/dubai-e-invoicing": graphic(uaeEInvoicing, "UAE e-invoicing overview: Peppol five-corner model and the FTA mandatory rollout timeline"),
   "/services": photo(factory, "Factory worker operating a machine control panel", "Manufacturing to retail"),
-  "/services/erp-solutions": photo(erpInstall, "Engineer guiding a client through software on his laptop", "Setup at your office"),
-  "/services/hr-software": photo(training, "Trainer presenting to a small team at laptops", "Payroll & HR"),
+  "/services/erp-solutions": graphic(erpnextDashboard, "Mustaza ERPNext accounting dashboard with sales, expenses, quick shortcuts and key reports"),
+  "/services/hr-software": graphic(hrPayroll, "Mustaza employee app showing shifts calendar, attendance check-in, tasks and salary slips"),
   "/services/custom-app-development": photo(developer, "Software developer writing code on two monitors", "Built to your workflow"),
   "/about": photo(karachi, "Karachi at night from above", "Karachi · London"),
   "/blog": photo(accounting, "Hands with a calculator over an invoice", "Guides"),
@@ -71,12 +72,7 @@ export const pageMedia: Record<string, Media> = {
 
 /** Photo beside "How we deliver" on each service page, keyed by service slug. */
 export const processMedia: Record<string, Media> = {
-  "erp-solutions": {
-    kind: "screen",
-    image: erpnextSalesInvoice,
-    alt: "ERPNext sales invoice form with PKR item rates",
-    label: "ERPNext · Sales Invoice",
-  },
+  "erp-solutions": photo(erpInstall, "Engineer guiding a client through software on his laptop", "Setup at your office"),
   "accounting-billing": photo(retailCounter, "Shopkeeper behind the counter of a South Asian retail shop"),
   "hr-software": photo(accounting, "Hands with a calculator over an invoice"),
   "srb-integration": photo(supportTeam, "Two colleagues with headsets working at a desk"),
@@ -86,6 +82,13 @@ export const processMedia: Record<string, Media> = {
 export type GalleryItem = { image: StaticImageData; title: string; desc: string; alt: string; label: string };
 
 const shots = {
+  invoices: {
+    image: easyInvoicing,
+    title: "Every invoice in one list",
+    desc: "Customers, amounts and payment status at a glance.",
+    alt: "Easy Invoicing sales invoice list with paid and unpaid status",
+    label: "Easy Invoicing · Sales Invoices",
+  },
   excel: {
     image: excelUploader,
     title: "Upload invoices from Excel",
@@ -119,6 +122,6 @@ const shots = {
 /** Screenshot galleries, keyed by page path. */
 export const pageGallery: Record<string, GalleryItem[]> = {
   "/services/accounting-billing": [shots.excel, shots.bulk, shots.saleTypes, shots.search],
-  "/fbr-digital-invoicing": [shots.excel, shots.bulk],
+  "/fbr-digital-invoicing": [shots.invoices, shots.excel, shots.bulk, shots.saleTypes],
   "/fbr-invoice-api": [shots.bulk, shots.saleTypes],
 };

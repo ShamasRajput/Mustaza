@@ -514,7 +514,21 @@ dialog.contact-dialog[open]::backdrop {
   }
 }
 
+@keyframes grow-x {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* One-page showcase: timer bar under the active step */
+  .onepage-progress {
+    animation: grow-x linear both;
+  }
+
   /* Hero entrance: staggered with --d */
   .rise {
     animation: rise 750ms cubic-bezier(0.2, 0.7, 0.2, 1) both;

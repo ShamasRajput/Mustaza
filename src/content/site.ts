@@ -556,6 +556,7 @@ export const posts: Post[] = [
 /* ------------------------------------------------------------------ */
 
 export const mainNav = [
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "FBR invoicing", href: "/fbr-digital-invoicing" },
   { label: "FBR vs SRB", href: "/fbr-srb" },

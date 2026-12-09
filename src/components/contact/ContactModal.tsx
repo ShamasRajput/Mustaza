@@ -65,28 +65,27 @@ export function ContactModal() {
         // Click on the backdrop (the dialog element itself, outside the panel)
         if (e.target === e.currentTarget) dialogRef.current?.close();
       }}
-      className="contact-dialog m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-transparent sm:m-auto sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:max-w-[44rem]"
+      className="contact-dialog m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-transparent sm:m-auto sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:max-w-[40rem]"
     >
-      <div className="flex h-full flex-col overflow-y-auto overscroll-contain bg-surface shadow-[var(--shadow-pop)] sm:h-auto sm:rounded-brand-lg sm:border sm:border-line">
+      <div className="flex h-full flex-col overflow-y-auto overscroll-contain bg-surface shadow-[var(--shadow-pop)] sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:rounded-brand-lg sm:border sm:border-line">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface/95 px-5 py-3 backdrop-blur sm:hidden">
           <span className="eyebrow">Talk to Mustaza</span>
           <CloseButton onClick={() => dialogRef.current?.close()} />
         </div>
 
-        <div className="relative px-5 pb-6 pt-6 sm:px-9 sm:pb-9 sm:pt-9">
+        <div className="relative px-5 pb-5 pt-5 sm:px-8 sm:pb-7 sm:pt-7">
           <div className="absolute right-5 top-5 hidden sm:block">
             <CloseButton onClick={() => dialogRef.current?.close()} />
           </div>
 
-          <p className="eyebrow hidden sm:block">Reply {site.responseTime}</p>
-          <h2 id={titleId} className="mt-0 pr-10 text-[1.75rem] leading-tight sm:mt-3 sm:text-[2.1rem]">
+          <h2 id={titleId} className="pr-12 text-[1.5rem] leading-tight sm:text-[1.85rem]">
             {title}
           </h2>
-          <p id={descId} className="mt-3 max-w-[34rem] text-muted">
+          <p id={descId} className="mt-2 hidden max-w-[34rem] text-muted sm:block">
             {copy.lead}
           </p>
 
-          <div className="mt-7">
+          <div className="mt-5">
             <ContactForm
               key={formKey}
               service={context.service}
@@ -97,7 +96,7 @@ export function ContactModal() {
             />
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 text-sm sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4 text-sm">
             <span className="text-muted">Prefer to talk now?</span>
             <a
               href={whatsappUrl()}

@@ -195,8 +195,8 @@ export function ContactForm({
   const submitting = status === "submitting";
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={submitting} className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={submitting} className="grid gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <Field
           id={id("name")}
           label="Full name"
@@ -221,7 +221,6 @@ export function ContactForm({
           id={id("phone")}
           label="Phone / WhatsApp"
           required
-          hint="Pakistan or international"
           error={errors.phone}
           input={
             <input
@@ -235,7 +234,7 @@ export function ContactForm({
               value={values.phone}
               onChange={(e) => update("phone", e.target.value)}
               aria-invalid={Boolean(errors.phone)}
-              aria-describedby={[id("phone-hint"), errors.phone ? id("phone-err") : ""].filter(Boolean).join(" ")}
+              aria-describedby={errors.phone ? id("phone-err") : undefined}
               maxLength={30}
               required
             />
@@ -243,7 +242,7 @@ export function ContactForm({
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <Field
           id={id("email")}
           label="Email"
@@ -267,7 +266,7 @@ export function ContactForm({
         />
         <Field
           id={id("service")}
-          label="What do you need help with?"
+          label="Service"
           input={
             <select
               id={id("service")}
@@ -280,7 +279,7 @@ export function ContactForm({
               value={values.service}
               onChange={(e) => update("service", e.target.value)}
             >
-              <option value="">Choose one (optional)</option>
+              <option value="">Choose one</option>
               {enquiryServiceOptions.map((opt) => (
                 <option key={opt} value={opt}>
                   {opt}
@@ -299,9 +298,9 @@ export function ContactForm({
           <textarea
             id={id("message")}
             name="message"
-            rows={3}
+            rows={2}
             placeholder="e.g. 2 branches, currently billing in Excel, need FBR by month end"
-            className="field min-h-[6rem] resize-y"
+            className="field min-h-[4.5rem] resize-none"
             value={values.message}
             onChange={(e) => update("message", e.target.value)}
             maxLength={2000}
@@ -330,7 +329,7 @@ export function ContactForm({
         </div>
       )}
 
-      <div className="mt-1 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">
           We only use your details to reply to this enquiry.
         </p>

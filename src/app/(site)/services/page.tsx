@@ -47,7 +47,7 @@ export default function ServicesPage() {
                       alt=""
                       sizes="(min-width: 768px) 50vw, 100vw"
                       placeholder="blur"
-                      className={`aspect-[16/8] w-full transition-transform duration-700 group-hover:scale-[1.03] ${media.kind === "screen" ? "object-cover object-left-top" : "object-cover"}`}
+                      className={`aspect-[16/8] w-full transition-transform duration-700 group-hover:scale-[1.03] ${media.kind === "screen" ? "object-cover object-left-top" : media.kind === "graphic" ? "object-cover object-top" : "object-cover"}`}
                     />
                     <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(12,23,57,0.6))]" />
                   </Link>

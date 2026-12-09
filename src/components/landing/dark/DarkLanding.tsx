@@ -12,8 +12,7 @@ import { ServiceExplorer } from "./ServiceExplorer";
 import { OnePageShowcase } from "@/components/landing/OnePageShowcase";
 import { HeroMedia } from "@/components/pages/HeroMedia";
 import Image from "next/image";
-import { photos, screens } from "@/content/media";
-import { PhotoBand } from "@/components/visuals/PhotoBand";
+import { mockups, photos } from "@/content/media";
 import {
   facts,
   fbrSources,
@@ -37,6 +36,11 @@ export function DarkLanding() {
   return (
     <>
       <HeroSection />
+      <div className="overflow-hidden bg-bg-alt pb-14 lg:hidden">
+        <ConsolePanel className="mx-auto aspect-[5/6] w-[min(100%_-_2.5rem,440px)]">
+          <TransmissionLog />
+        </ConsolePanel>
+      </div>
       <JurisdictionSection />
       <ServicesSection />
       <OnePageSection />
@@ -59,7 +63,9 @@ function Kicker({ children }: { children: React.ReactNode }) {
 
 function HeroSection() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+    // Exactly one screen under the 4.5rem header at any window size: type,
+    // spacing and the console panel scale with the viewport height (svh).
+    <section aria-labelledby="hero-title" className="relative flex min-h-[calc(100svh_-_4.5rem_-_1px)] flex-col overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -69,26 +75,33 @@ function HeroSection() {
         }}
       />
 
-      <div className="container-x relative grid grid-cols-1 items-end gap-12 pt-12 sm:pt-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8 lg:pt-14">
-        <div className="pb-4 lg:pb-24">
+      <div className="container-x relative grid flex-1 grid-cols-1 items-center gap-8 pt-[clamp(0.75rem,3.5svh,3rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:pt-[clamp(1rem,3svh,2.5rem)]">
+        <div className="lg:self-center lg:pb-[clamp(1rem,4svh,3rem)]">
           <Kicker>FBR · SRB · UAE FTA — Karachi &amp; London</Kicker>
-          <h1 id="hero-title" className="mt-6 text-[2.4rem] leading-[1.08] text-white sm:text-[3.4rem] lg:text-[3.9rem]">
+          <h1
+            id="hero-title"
+            className="mt-[clamp(0.75rem,2.5svh,1.5rem)] text-[clamp(2rem,5.6svh,2.4rem)] leading-[1.08] text-white sm:text-[clamp(2.4rem,6svh,3.4rem)] lg:text-[clamp(2.6rem,6.4svh,3.9rem)]"
+          >
             <span className="rise block [--d:80ms] sm:whitespace-nowrap">Bill at full speed.</span>
             <span className="rise mt-1 block [--d:180ms] sm:whitespace-nowrap"><span className="text-sheen text-highlight">Stay tax&#8209;ready.</span></span>
           </h1>
-          <p className="rise mt-7 max-w-[34rem] text-lg leading-relaxed text-muted [--d:280ms] sm:text-xl">
+          <p className="rise mt-[clamp(0.75rem,3svh,1.75rem)] max-w-[34rem] text-base leading-relaxed text-muted [--d:280ms] sm:text-lg lg:text-xl">
             Billing and ERP software that reports every invoice to FBR, SRB or the UAE FTA. We set it up and support
             you.
           </p>
-          <div className="rise mt-9 flex flex-col gap-3 [--d:380ms] sm:flex-row">
-            <ContactTrigger intent="review" source="hero-dark" className="btn btn-primary text-base">
-              Get a free compliance review <span className="arrow" aria-hidden="true">→</span>
+          <div className="rise mt-[clamp(1rem,3.6svh,2.25rem)] grid grid-cols-2 gap-3 [--d:380ms] sm:flex sm:flex-row">
+            <ContactTrigger intent="review" source="hero-dark" className="btn btn-primary px-3 text-base sm:px-[1.4rem]">
+              <span className="sm:hidden">Free review</span>
+              <span className="hidden sm:inline">Get a free compliance review</span>{" "}
+              <span className="arrow" aria-hidden="true">→</span>
             </ContactTrigger>
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp text-base">
-              <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp px-3 text-base sm:px-[1.4rem]">
+              <WhatsAppIcon className="h-5 w-5 text-[#25d366]" />
+              <span className="sm:hidden">WhatsApp</span>
+              <span className="hidden sm:inline">Ask an expert on WhatsApp</span>
             </a>
           </div>
-          <p className="rise mt-6 text-sm text-muted [--d:460ms]">
+          <p className="rise mt-[clamp(0.75rem,2.5svh,1.5rem)] hidden text-sm text-muted [--d:460ms] sm:block">
             Prefer to try it first?{" "}
             <ContactTrigger intent="trial" source="hero-dark-trial" className="link-underline font-semibold text-ink">
               Start a 30-day free trial
@@ -96,13 +109,13 @@ function HeroSection() {
           </p>
         </div>
 
-        <ConsolePanel className="panel-in mx-auto aspect-[5/6] w-full max-w-[440px] [--d:250ms] lg:mb-6 lg:mr-0">
+        <ConsolePanel className="panel-in mb-4 ml-auto hidden aspect-[5/6] h-[clamp(300px,calc(94svh_-_14rem),530px)] [--d:250ms] lg:block">
           <TransmissionLog />
         </ConsolePanel>
       </div>
 
       {/* horizon: the wave from the Mustaza mark */}
-      <div aria-hidden="true" className="relative -mt-6 h-20 sm:-mt-16 sm:h-28">
+      <div aria-hidden="true" className="relative mt-[clamp(0.5rem,2svh,1.5rem)] h-[clamp(1.25rem,5svh,5rem)] lg:-mt-[clamp(1.5rem,5svh,3.5rem)] lg:h-[clamp(3rem,9svh,7rem)]">
         <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
           <defs>
             <linearGradient id="horizon-stroke" x1="0" y1="0" x2="1" y2="0">
@@ -119,11 +132,11 @@ function HeroSection() {
 
       {/* facts band on the "ground" */}
       <div className="relative bg-bg-alt">
-        <dl className="container-x grid grid-cols-2 gap-y-8 pb-14 pt-4 lg:grid-cols-4 lg:pb-16">
+        <dl className="container-x grid grid-cols-2 gap-y-[clamp(1rem,3svh,2rem)] pb-[clamp(1.25rem,4.5svh,4rem)] pt-2 lg:grid-cols-4">
           {facts.map((f, i) => (
             <div key={f.label} data-reveal="" style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className={`pr-4 ${i % 2 === 1 ? "border-l border-line pl-5 lg:pl-8" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-8" : ""}`}>
               <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.03em] text-highlight">{f.label}</dt>
-              <dd className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">{f.value}</dd>
+              <dd className="mt-1.5 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[clamp(1.4rem,3.6svh,1.75rem)]">{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -206,14 +219,19 @@ function OnePageSection() {
 
 function GrowthBand() {
   return (
-    <PhotoBand image={photos.checkoutPos} position="50% 28%" labelledBy="growth-title" className="py-32 sm:py-48">
-      <div className="container-x">
-        <div className="max-w-xl">
+    <section aria-labelledby="growth-title" className="relative overflow-hidden py-20 sm:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(circle, rgba(61,107,255,0.22), transparent 65%)" }}
+      />
+      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <div>
           <Kicker>Grows with you</Kicker>
-          <h2 data-reveal="" id="growth-title" className="mt-5 text-4xl text-white sm:text-[3.4rem] sm:leading-[1.05]">
+          <h2 data-reveal="" id="growth-title" className="mt-5 text-4xl text-ink sm:text-[3.4rem] sm:leading-[1.05]">
             From one counter to every branch.
           </h2>
-          <p data-reveal="" className="mt-5 text-lg text-white/80">
+          <p data-reveal="" className="mt-5 text-lg text-muted">
             Same software, same FBR connection. No per-user licence fees.
           </p>
           <div data-reveal="" className="mt-9 flex flex-wrap gap-3">
@@ -225,8 +243,17 @@ function GrowthBand() {
             </a>
           </div>
         </div>
+        <div data-reveal="">
+          <HeroMedia
+            media={{
+              kind: "graphic",
+              image: mockups.erpnextDashboard,
+              alt: "Mustaza ERPNext accounting dashboard with sales, expenses, quick shortcuts and key reports",
+            }}
+          />
+        </div>
       </div>
-    </PhotoBand>
+    </section>
   );
 }
 
@@ -245,16 +272,6 @@ function BenefitsSection() {
         <h2 data-reveal="" id="why-title" className="mt-5 max-w-4xl text-4xl text-ink sm:text-[3.4rem]">
           Engineers who pick up. Software that works offline.
         </h2>
-        <div data-reveal="" className="relative mt-12 overflow-hidden rounded-[20px] ring-1 ring-white/10">
-          <Image
-            src={photos.supportTeam}
-            alt="Two colleagues with headsets working at a desk"
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            placeholder="blur"
-            className="aspect-[16/9] w-full object-cover object-[50%_35%] sm:aspect-[21/8]"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,11,34,0.55),transparent_55%)]" />
-        </div>
         <ol className="mt-16 grid gap-y-12 md:grid-cols-2 md:gap-x-16">
           {reasons.map((r, i) => (
             <Reveal as="li" key={r.title} delay={i * 90} className={`flex gap-6 ${i % 2 === 1 ? "md:translate-y-14" : ""}`}>
@@ -295,9 +312,13 @@ function ProcessSection() {
           </ContactTrigger>
           <figure data-reveal="" className="mt-12">
             <HeroMedia
-              media={{ kind: "screen", image: screens.invoiceList, alt: "Invoice list showing FBR status Sent Successfully", label: "Easy Invoicing · Invoice list" }}
+              media={{
+                kind: "graphic",
+                image: mockups.fbrInvoice,
+                alt: "Sample FBR digital tax invoice with line items, sales tax and the FBR QR code",
+              }}
             />
-            <figcaption className="mt-3 font-mono text-xs text-muted">After go-live: every invoice tracked to FBR.</figcaption>
+            <figcaption className="mt-3 font-mono text-xs text-muted">After go-live: every invoice carries FBR&apos;s number and QR code.</figcaption>
           </figure>
         </div>
         <ol className="relative border-l border-line pl-10">

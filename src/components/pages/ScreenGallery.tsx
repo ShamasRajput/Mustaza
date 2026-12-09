@@ -18,6 +18,7 @@ export function ScreenGallery({ eyebrow, title, items }: { eyebrow: string; titl
                     src={item.image}
                     alt={item.alt}
                     sizes="(min-width: 768px) 50vw, 100vw"
+                    quality={90}
                     placeholder="blur"
                     className="h-full w-full object-cover object-left-top"
                   />

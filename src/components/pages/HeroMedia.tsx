@@ -8,8 +8,17 @@ export function HeroMedia({ media, className = "", eager = false }: { media: Med
   if (media.kind === "screen") {
     return (
       <ScreenFrame label={media.label ?? "Easy Invoicing"} className={className}>
-        <Image src={media.image} alt={media.alt} sizes={sizes} placeholder="blur" loading={eager ? "eager" : undefined} className="h-auto w-full" />
+        <Image src={media.image} alt={media.alt} sizes={sizes} quality={90} placeholder="blur" loading={eager ? "eager" : undefined} className="h-auto w-full" />
       </ScreenFrame>
+    );
+  }
+  if (media.kind === "graphic") {
+    return (
+      <figure
+        className={`overflow-hidden rounded-[18px] shadow-[0_40px_90px_-40px_rgba(31,85,245,0.55)] ring-1 ring-white/10 ${className}`}
+      >
+        <Image src={media.image} alt={media.alt} sizes={sizes} quality={90} placeholder="blur" loading={eager ? "eager" : undefined} className="h-auto w-full" />
+      </figure>
     );
   }
   return (
