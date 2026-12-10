@@ -10,13 +10,19 @@ import { site } from "@/content/site";
 /**
  * POST /api/enquiry
  *
- * Delivery, in order of preference (see README / .env.example):
- *  1. ERPNext directly   – ERP_URL + ERP_API_KEY + ERP_API_SECRET
- *  2. Existing proxy     – ENQUIRY_FORWARD_URL (e.g. https://api.mustaza.com/enquiry)
- *  3. Test mode          – ENQUIRY_TEST_MODE=true logs the lead and does NOT deliver it
- * With none configured the route answers 503, so the form never claims a
- * submission was delivered when it was not.
+ * Delivery (see README / .env.example). Every configured channel is used:
+ *  - Email             – RESEND_API_KEY; sent to ENQUIRY_EMAIL_TO (default mustaza796@gmail.com)
+ *  - CRM, one of:
+ *      ERPNext directly – ERP_URL + ERP_API_KEY + ERP_API_SECRET
+ *      Existing proxy   – ENQUIRY_FORWARD_URL (e.g. https://api.mustaza.com/enquiry)
+ * The visitor sees success if at least one channel delivered; failures are logged.
+ * With nothing configured, ENQUIRY_TEST_MODE=true logs the lead and does NOT deliver
+ * it; otherwise the route answers 503, so the form never claims a submission was
+ * delivered when it was not.
  */
+
+/** Where enquiries are emailed unless ENQUIRY_EMAIL_TO overrides it. */
+const ENQUIRY_EMAIL_TO_DEFAULT = "mustaza796@gmail.com";
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -85,24 +91,71 @@ export async function POST(request: Request) {
 
   const source = typeof raw.source === "string" ? raw.source.slice(0, 80) : "website";
 
-  try {
-    if (process.env.ERP_URL && process.env.ERP_API_KEY && process.env.ERP_API_SECRET) {
-      await deliverToErpNext(input, source);
-      return json({ ok: true });
-    }
-    if (process.env.ENQUIRY_FORWARD_URL) {
-      await deliverToProxy(input, ip);
-      return json({ ok: true });
-    }
+  const channels: { name: string; send: () => Promise<void> }[] = [];
+  if (process.env.RESEND_API_KEY) {
+    channels.push({ name: "email", send: () => deliverByEmail(input, source) });
+  }
+  if (process.env.ERP_URL && process.env.ERP_API_KEY && process.env.ERP_API_SECRET) {
+    channels.push({ name: "erpnext", send: () => deliverToErpNext(input, source) });
+  } else if (process.env.ENQUIRY_FORWARD_URL) {
+    channels.push({ name: "proxy", send: () => deliverToProxy(input, ip) });
+  }
+
+  if (channels.length === 0) {
     if (process.env.ENQUIRY_TEST_MODE === "true") {
       console.info("[enquiry] TEST MODE – not delivered:", { ...input, source });
       return json({ ok: true, testMode: true });
     }
-    console.error("[enquiry] No delivery target configured. Set ENQUIRY_FORWARD_URL or ERP_* variables.");
+    console.error("[enquiry] No delivery target configured. Set RESEND_API_KEY, ENQUIRY_FORWARD_URL or ERP_* variables.");
     return json({ ok: false, error: `Our enquiry form is temporarily unavailable. ${FALLBACK}` }, 503);
-  } catch (err) {
-    console.error("[enquiry] delivery failed:", err);
-    return json({ ok: false, error: `We couldn't send your enquiry just now. ${FALLBACK}` }, 502);
+  }
+
+  const results = await Promise.allSettled(channels.map((c) => c.send()));
+  results.forEach((r, i) => {
+    if (r.status === "rejected") console.error(`[enquiry] ${channels[i].name} delivery failed:`, r.reason);
+  });
+  if (results.some((r) => r.status === "fulfilled")) return json({ ok: true });
+  return json({ ok: false, error: `We couldn't send your enquiry just now. ${FALLBACK}` }, 502);
+}
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+
+/** Email the enquiry through Resend's HTTP API (no SDK needed). */
+async function deliverByEmail(input: EnquiryInput, source: string) {
+  const service = input.service || "General enquiry";
+  const rows: [string, string][] = [
+    ["Name", input.name],
+    ["Phone", input.phone],
+    ["Email", input.email || "(not given)"],
+    ["Service", service],
+    ["Message", messageOrDefault(input)],
+    ["Sent from", source],
+    ["Received", new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi" }) + " (Karachi time)"],
+  ];
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: process.env.ENQUIRY_EMAIL_FROM || "Mustaza website <onboarding@resend.dev>",
+      to: (process.env.ENQUIRY_EMAIL_TO || ENQUIRY_EMAIL_TO_DEFAULT).split(",").map((s) => s.trim()),
+      ...(input.email ? { reply_to: input.email } : {}),
+      subject: `New website enquiry: ${service} from ${input.name}`,
+      text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+      html: `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
+        .map(
+          ([k, v]) =>
+            `<tr><td style="color:#555;vertical-align:top"><b>${k}</b></td><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`,
+        )
+        .join("")}</table>`,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok) {
+    throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
   }
 }
 

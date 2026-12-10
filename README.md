@@ -32,19 +32,20 @@ WhatsApp widget and mobile sticky bar.
 
 The form posts to `/api/enquiry`, which validates on the server again (`src/lib/enquiry.ts`, also used by the browser),
 discards bots (honeypot field plus a minimum fill time), rate-limits to 5 enquiries per IP per 15 minutes, then delivers
-using the **first** option configured:
+through **every** channel configured. The visitor sees success if at least one channel delivered; failures are logged.
 
 | Variable(s) | Delivery |
 |---|---|
+| `RESEND_API_KEY` (+ optional `ENQUIRY_EMAIL_TO`, `ENQUIRY_EMAIL_FROM`) | **Emails** the enquiry to `mustaza796@gmail.com` (or `ENQUIRY_EMAIL_TO`) via [Resend](https://resend.com), with Reply-To set to the visitor's email. Until a sending domain is verified in Resend, its test sender only delivers to the Resend account's own address, so sign up with mustaza796@gmail.com, or verify mustaza.com and set `ENQUIRY_EMAIL_FROM`. |
 | `ERP_URL`, `ERP_API_KEY`, `ERP_API_SECRET` | Creates a **Lead** in ERPNext directly (same fields as the old proxy). |
-| `ENQUIRY_FORWARD_URL` | Forwards to the existing proxy, e.g. `https://api.mustaza.com/enquiry` (live; it feeds ERPNext). |
-| `ENQUIRY_TEST_MODE=true` | Logs the enquiry on the server and **does not deliver it**. The success screen says "Test mode". |
+| `ENQUIRY_FORWARD_URL` | Forwards to the existing proxy, e.g. `https://api.mustaza.com/enquiry` (live; it feeds ERPNext). Used only if the ERP_* trio is not set. |
+| `ENQUIRY_TEST_MODE=true` | Only when none of the above is set: logs the enquiry on the server and **does not deliver it**. The success screen says "Test mode". |
 | none | Returns 503 with a "please WhatsApp us" message. It never shows a fake success. |
 
 `.env.local` ships with `ENQUIRY_TEST_MODE=true` so local testing doesn't create CRM leads.
 See `.env.example`.
 
-**Before going live:** set `ENQUIRY_FORWARD_URL=https://api.mustaza.com/enquiry` (or the ERP_* trio) on the host and
+**Before going live:** set `RESEND_API_KEY` on the host (and optionally `ENQUIRY_FORWARD_URL` or the ERP_* trio for the CRM) and
 remove `ENQUIRY_TEST_MODE`. If you use the proxy, note that it rate-limits by IP; this app forwards the visitor IP
 in `X-Forwarded-For`, but check the proxy's `trust proxy` setting so visitors aren't all counted as the
 Next.js server's IP. The in-memory rate limiter here is per server instance; use a shared store (e.g. Redis) if you run several.
