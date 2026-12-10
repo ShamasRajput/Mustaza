@@ -8,7 +8,7 @@ import { mailHref, telHref, whatsappUrl } from "@/lib/whatsapp";
 export const metadata = pageMetadata({
   title: "Contact Mustaza: Karachi and London",
   description:
-    "Call or WhatsApp 0325-6068305, email info@mustaza.com, or send an enquiry. We reply within one working day and can usually start your free trial the same day.",
+    "Call or WhatsApp 0325-6068305, email mustaza796@gmail.com, or send an enquiry. We reply within one working day and can usually start your free trial the same day.",
   path: "/contact",
 });
 
