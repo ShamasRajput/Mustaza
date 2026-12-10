@@ -4,7 +4,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { WhatsAppWidget } from "./WhatsAppWidget";
 import { MobileStickyCTA } from "./MobileStickyCTA";
-import { OrganizationJsonLd } from "@/components/seo/JsonLd";
+import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 
@@ -25,6 +25,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <MobileStickyCTA />
       <ContactModal />
       <OrganizationJsonLd />
+      <WebSiteJsonLd />
       <RevealObserver />
       <ScrollToTop />
     </ContactModalProvider>

@@ -65,6 +65,10 @@ export type Service = {
   name: string;
   title: string;
   h1: string;
+  /** Shorter <title> when the H1 is too long for search results */
+  metaTitle?: string;
+  /** Search-result description when it should differ from the summary */
+  metaDescription?: string;
   badge: string;
   summary: string;
   overview: string;
@@ -111,6 +115,9 @@ export const services: Service[] = [
     name: "Easy Invoicing",
     title: "Accounting and billing software (Easy Invoicing)",
     h1: "Easy Invoicing: Accounting and Billing Software for Growing Businesses",
+    metaTitle: "Easy Invoicing: Billing and Accounting Software",
+    metaDescription:
+      "Counter and wholesale billing, customer and supplier ledgers, WhatsApp invoices and statements, Excel upload and FBR sale types. Free 30-day trial.",
     badge: "Day-to-day operations",
     href: "/services/accounting-billing",
     summary:
@@ -161,6 +168,7 @@ export const services: Service[] = [
     name: "SRB integration",
     title: "SRB invoicing integration",
     h1: "SRB Invoicing Integration for Karachi and Sindh Businesses",
+    metaTitle: "SRB Invoicing Integration for Sindh Businesses",
     badge: "Provincial compliance",
     href: "/services/srb-integration",
     summary:
@@ -254,6 +262,8 @@ export const enquiryServiceOptions = [
 export const fbrSources =
   "FBR notifications SRO 709(I)/2025, SRO 1413(I)/2025 and SRO 1852(I)/2025; Sales Tax Rules 2006, Rule 150Q.";
 export const fbrLastUpdated = "23 November 2026";
+/** Same date in ISO form, for the sitemap */
+export const fbrLastUpdatedISO = "2026-11-23";
 
 export const fbrRequirements: Feature[] = [
   { title: "Real-time IRN", desc: "Every invoice sent electronically to FBR receives a unique Invoice Reference Number at the time of sale." },
@@ -376,7 +386,7 @@ export const topicPages: Record<string, TopicPage> = {
   },
   "fbr-pos-integration": {
     path: "/fbr-pos-integration",
-    metaTitle: "FBR POS Integration for Retailers, Restaurants and Counters",
+    metaTitle: "FBR POS Integration for Retail and Restaurants",
     metaDescription:
       "Connect your POS counter to FBR. Every receipt reported with an IRN and QR code, thermal printer support and an offline queue. Free 30-day trial.",
     eyebrow: "Retail & hospitality POS",
@@ -399,7 +409,7 @@ export const topicPages: Record<string, TopicPage> = {
   },
   "fbr-invoice-api": {
     path: "/fbr-invoice-api",
-    metaTitle: "FBR Invoice API Integration for ERPNext and Easy Invoicing",
+    metaTitle: "FBR Invoice API for ERPNext and Easy Invoicing",
     metaDescription:
       "Mustaza connects ERPNext, Easy Invoicing or your existing software to the FBR invoice API: invoices validated, submitted and returned with an IRN and QR code.",
     eyebrow: "Developer & enterprise API",
@@ -423,7 +433,7 @@ export const topicPages: Record<string, TopicPage> = {
   },
   "fbr-srb": {
     path: "/fbr-srb",
-    metaTitle: "FBR vs SRB Digital Invoicing: Which Applies to Your Business?",
+    metaTitle: "FBR vs SRB Invoicing: Which Applies to You?",
     metaDescription:
       "Goods fall under FBR; services in Sindh fall under SRB. Some businesses report to both. Find out which applies and how Mustaza connects you.",
     eyebrow: "Jurisdiction & tax guide",
@@ -495,17 +505,28 @@ export type Post = {
   title: string;
   excerpt: string;
   body: string[];
+  /** Shorter <title> when the headline is too long for search results */
+  metaTitle?: string;
   category: string;
-  readTime: string;
+  /** Date as shown on the page */
   published: string;
+  /** ISO date, only when the exact day is known (used in schema and the sitemap) */
+  publishedISO?: string;
   relatedHref: string;
   relatedLabel: string;
 };
+
+/** Reading time from the actual body text (about 200 words a minute). */
+export function readTime(post: Post) {
+  const words = post.body.join(" ").split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.round(words / 200))} min read`;
+}
 
 export const posts: Post[] = [
   {
     slug: "fbr-digital-invoicing-guide",
     title: "What Is FBR Digital Invoicing? Requirements, IRN and QR Code Explained",
+    metaTitle: "FBR Digital Invoicing Explained: IRN and QR Code",
     excerpt:
       "What FBR digital invoicing is, who must comply, how IRN and QR codes work, and how to connect your billing system.",
     body: [
@@ -515,8 +536,8 @@ export const posts: Post[] = [
       "For the complete requirements, integration steps and supported software options, see our FBR digital invoicing guide.",
     ],
     category: "Tax & compliance",
-    readTime: "6 min read",
     published: "23 November 2026",
+    publishedISO: "2026-11-23",
     relatedHref: "/fbr-digital-invoicing",
     relatedLabel: "Read the FBR digital invoicing guide",
   },
@@ -530,7 +551,6 @@ export const posts: Post[] = [
       "ERPNext unifies purchasing, inventory and accounts in one system, with FBR and SRB reporting built in and no per-user licence fees.",
     ],
     category: "ERP & operations",
-    readTime: "8 min read",
     published: "November 2026",
     relatedHref: "/services/erp-solutions",
     relatedLabel: "See ERPNext setup and customisation",
@@ -544,7 +564,6 @@ export const posts: Post[] = [
       "The Sindh Revenue Board collects sales tax on services provided within Sindh. Notified sectors, including restaurants, hotels and IT companies, must report electronic invoices to SRB and print verification codes on receipts.",
     ],
     category: "Provincial invoicing",
-    readTime: "5 min read",
     published: "November 2026",
     relatedHref: "/services/srb-integration",
     relatedLabel: "See SRB invoicing integration",

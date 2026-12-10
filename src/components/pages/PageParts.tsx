@@ -4,27 +4,31 @@ import type { ContactIntent } from "@/components/contact/ContactModalProvider";
 import { WhatsAppIcon } from "@/components/icons";
 import { whatsappUrlFor } from "@/lib/whatsapp";
 import type { Media } from "@/content/media";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { HeroMedia } from "./HeroMedia";
 
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
-        <li>
-          <Link href="/" className="hover:text-ink">Home</Link>
-        </li>
-        {items.map((item) => (
-          <li key={item.label} className="flex items-center gap-2">
-            <span aria-hidden="true">/</span>
-            {item.href ? (
-              <Link href={item.href} className="hover:text-ink">{item.label}</Link>
-            ) : (
-              <span aria-current="page" className="text-ink">{item.label}</span>
-            )}
+    <>
+      <BreadcrumbJsonLd items={items} />
+      <nav aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+          <li>
+            <Link href="/" className="hover:text-ink">Home</Link>
           </li>
-        ))}
-      </ol>
-    </nav>
+          {items.map((item) => (
+            <li key={item.label} className="flex items-center gap-2">
+              <span aria-hidden="true">/</span>
+              {item.href ? (
+                <Link href={item.href} className="hover:text-ink">{item.label}</Link>
+              ) : (
+                <span aria-current="page" className="text-ink">{item.label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </>
   );
 }
 

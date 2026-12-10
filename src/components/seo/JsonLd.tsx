@@ -1,5 +1,9 @@
 import { offices, site, type Faq } from "@/content/site";
 
+/** One Organization node, referenced by id from every other block. */
+const orgId = `${site.url}/#organization`;
+const websiteId = `${site.url}/#website`;
+
 function JsonLd({ data }: { data: object }) {
   return (
     <script
@@ -16,6 +20,7 @@ export function OrganizationJsonLd() {
       data={{
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": orgId,
         name: site.legalName,
         alternateName: site.name,
         url: site.url,
@@ -40,6 +45,41 @@ export function OrganizationJsonLd() {
             addressLocality: o.city,
             addressCountry: o.country === "Pakistan" ? "PK" : "GB",
           },
+        })),
+      }}
+    />
+  );
+}
+
+export function WebSiteJsonLd() {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: `${site.url}/`,
+        name: site.name,
+        inLanguage: "en",
+        publisher: { "@id": orgId },
+      }}
+    />
+  );
+}
+
+/** Home is always first; the last crumb (the current page) may have no link. */
+export function BreadcrumbJsonLd({ items }: { items: { label: string; href?: string }[] }) {
+  const crumbs = [{ label: "Home", href: "/" }, ...items].filter((c, i, all) => c.href || i === all.length - 1);
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.label,
+          ...(c.href ? { item: `${site.url}${c.href === "/" ? "/" : c.href}` } : {}),
         })),
       }}
     />
@@ -71,24 +111,41 @@ export function ServiceJsonLd({ name, description, path }: { name: string; descr
         name,
         description,
         url: `${site.url}${path}`,
-        provider: { "@type": "Organization", name: site.legalName, url: site.url },
+        provider: { "@id": orgId },
         areaServed: ["PK", "AE", "GB"],
       }}
     />
   );
 }
 
-export function ArticleJsonLd({ title, description, path }: { title: string; description: string; path: string }) {
+export function ArticleJsonLd({
+  title,
+  description,
+  path,
+  published,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  /** ISO date; left out when the exact day is not known */
+  published?: string;
+}) {
+  const url = `${site.url}${path}`;
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": "BlogPosting",
         headline: title,
         description,
-        url: `${site.url}${path}`,
-        author: { "@type": "Organization", name: "Mustaza Engineering Team" },
-        publisher: { "@type": "Organization", name: site.legalName },
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        image: `${site.url}/og.png`,
+        inLanguage: "en",
+        ...(published ? { datePublished: published, dateModified: published } : {}),
+        author: { "@type": "Organization", name: "Mustaza Engineering Team", url: site.url },
+        publisher: { "@id": orgId },
+        isPartOf: { "@id": websiteId },
       }}
     />
   );

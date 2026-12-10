@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CtaPanel, PageHero } from "@/components/pages/PageParts";
 import { pageMedia } from "@/content/media";
-import { posts } from "@/content/site";
+import { posts, readTime } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -38,7 +38,7 @@ export default function BlogPage() {
                   <span className="font-mono text-xs text-muted md:text-right">
                     {p.published}
                     <br />
-                    {p.readTime}
+                    {readTime(p)}
                   </span>
                 </Link>
               </li>

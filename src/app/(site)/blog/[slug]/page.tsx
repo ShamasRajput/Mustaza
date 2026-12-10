@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { Breadcrumbs, CtaPanel } from "@/components/pages/PageParts";
 import { ArticleJsonLd } from "@/components/seo/JsonLd";
-import { posts } from "@/content/site";
+import { posts, readTime } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
@@ -14,7 +14,12 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
-  return pageMetadata({ title: post.title, description: post.excerpt, path: `/blog/${post.slug}` });
+  return pageMetadata({
+    title: post.metaTitle ?? post.title,
+    description: post.excerpt,
+    path: `/blog/${post.slug}`,
+    type: "article",
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -29,7 +34,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <Breadcrumbs items={[{ label: "Guides", href: "/blog" }, { label: post.category }]} />
           <div className="mx-auto mt-12 max-w-3xl">
             <p className="eyebrow">
-              {post.category} · {post.readTime}
+              {post.category} · {readTime(post)}
             </p>
             <h1 className="mt-4 text-4xl sm:text-5xl">{post.title}</h1>
             <p className="mt-4 font-mono text-sm text-muted">Mustaza Engineering Team · {post.published}</p>
@@ -54,7 +59,12 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         text="We connect Easy Invoicing, ERPNext or your existing software to FBR and SRB, often the same day."
         source={`blog:${post.slug}:cta`}
       />
-      <ArticleJsonLd title={post.title} description={post.excerpt} path={`/blog/${post.slug}`} />
+      <ArticleJsonLd
+        title={post.title}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        published={post.publishedISO}
+      />
     </>
   );
 }

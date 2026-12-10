@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/content/site";
 
+const ogImage = { url: "/og.png", width: 1200, height: 630, alt: site.tagline };
+
 export const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -13,7 +15,7 @@ export const baseMetadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GB",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: site.tagline }],
+    images: [ogImage],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
@@ -28,17 +30,21 @@ export function pageMetadata({
   path,
   canonical,
   absoluteTitle,
+  type = "website",
 }: {
   title: string;
   description: string;
   path: string;
   canonical?: string;
   absoluteTitle?: boolean;
+  type?: "website" | "article";
 }): Metadata {
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: canonical ?? path },
-    openGraph: { title, description, url: path },
+    // A page-level openGraph object replaces the parent's entirely, so the
+    // shared fields (image, type, site name) must be repeated here.
+    openGraph: { type, siteName: site.name, locale: "en_GB", images: [ogImage], title, description, url: path },
   };
 }
