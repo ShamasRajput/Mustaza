@@ -40,16 +40,32 @@ export default function ServicesPage() {
                     href={s.href}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className={`group relative -mx-8 -mt-8 mb-8 block overflow-hidden sm:-mx-10 sm:-mt-10 ${media.kind === "screen" ? "bg-white" : ""}`}
+                    className="group relative -mx-8 -mt-8 mb-8 block overflow-hidden sm:-mx-10 sm:-mt-10"
                   >
-                    <Image
-                      src={media.image}
-                      alt=""
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      placeholder="blur"
-                      className={`aspect-[16/8] w-full transition-transform duration-700 group-hover:scale-[1.03] ${media.kind === "screen" ? "object-cover object-left-top" : media.kind === "graphic" ? "object-cover object-top" : "object-cover"}`}
-                    />
-                    <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(12,23,57,0.6))]" />
+                    {media.kind === "photo" ? (
+                      <>
+                        <Image
+                          src={media.image}
+                          alt=""
+                          sizes="(min-width: 768px) 50vw, 100vw"
+                          placeholder="blur"
+                          className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                        <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(12,23,57,0.6))]" />
+                      </>
+                    ) : (
+                      // Product mockups and screenshots are shown whole, never cropped.
+                      <span className="flex aspect-[16/9] items-center justify-center bg-[radial-gradient(80%_80%_at_50%_30%,rgba(61,107,255,0.18),transparent_70%),#081232] p-5 sm:p-7">
+                        <Image
+                          src={media.image}
+                          alt=""
+                          sizes="(min-width: 768px) 45vw, 90vw"
+                          quality={90}
+                          placeholder="blur"
+                          className="max-h-full w-auto max-w-full rounded-[10px] object-contain shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition-transform duration-700 group-hover:scale-[1.02]"
+                        />
+                      </span>
+                    )}
                   </Link>
                 )}
                 <div className="flex items-baseline justify-between gap-4">
@@ -76,7 +92,7 @@ export default function ServicesPage() {
           </ul>
         </div>
       </section>
-      <PhotoBand image={photos.training} position="50% 40%" labelledBy="training-title" className="py-24 sm:py-36">
+      <PhotoBand image={photos.trainingSession} position="60% 40%" labelledBy="training-title" className="py-24 sm:py-36">
         <div className="container-x">
           <div className="max-w-xl">
             <p className="eyebrow">Set up for you</p>

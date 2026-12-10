@@ -83,9 +83,9 @@ Components, and `source` records which CTA opened the form (it's included in ERP
 ## Images
 
 - `src/assets/screens/`: real Easy Invoicing screenshots (test data only). They are cropped to the app, with the pointer and the logged-in user left out.
-- `src/assets/photos/`: stock photos under the free Unsplash and Pexels licences (commercial use allowed, no attribution required). Brand marks are removed on `restaurant-pos.jpg` and blurred on `factory-karachi.jpg`.
+- `src/assets/photos/`: stock photos under the free Unsplash and Pexels licences (commercial use allowed, no attribution required). Brand marks are removed on `restaurant-pos.jpg`. Photos showing women are not used, at the client's request.
   - Unsplash: APW4dNHPxJs (retail-counter), uZF3nuUiGUk (karachi-night), 44uURXJjoE4 (london-night), DcyL0IoCY0A (dubai)
-  - Pexels: 7983551 (erp-install), 36706460 (developer), 32972129 (factory-karachi), 12935084 (restaurant-pos), 8867628 (support-team), 34221175 (training), 7688524 (accounting)
+  - Pexels: 7983551 (erp-install), 36706460 (developer), 39204824 (training-session, mirrored), 12935084 (restaurant-pos), 7688524 (accounting)
 - `src/assets/mockups/`: product mockups supplied by Mustaza (Easy Invoicing, ERPNext, FBR vs SRB, FBR invoice, HR & Payroll, SRB POS, UAE e-invoicing), shown at their own aspect ratio (`kind: "graphic"`).
 - `src/assets/screens/one-page-full.webp`: the whole Easy Invoicing invoice page, stitched from 2x screenshot tiles. The home page "One page" showcase scrolls through it.
 - Each page's header image, the "How we deliver" photos (`processMedia`) and the screenshot galleries (`pageGallery`) are all set in `src/content/media.ts`.

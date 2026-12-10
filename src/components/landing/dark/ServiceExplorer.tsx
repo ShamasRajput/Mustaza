@@ -94,14 +94,22 @@ function ServiceDetail({ service, compact }: { service: Service; compact?: boole
   return (
     <div>
       {media && (
-        <div className={`relative mb-7 overflow-hidden rounded-[14px] ring-1 ring-line ${media.kind === "screen" ? "bg-white" : ""}`}>
+        <div
+          className={`relative mb-7 overflow-hidden rounded-[14px] ring-1 ring-line ${
+            media.kind === "photo" ? "" : "flex aspect-[16/8] items-center justify-center bg-[#081232] p-4"
+          }`}
+        >
+          {/* photos fill the box; product mockups and screenshots are shown whole */}
           <Image
             key={service.slug}
             src={media.image}
             alt={media.alt}
             sizes="(min-width: 1024px) 640px, 100vw"
+            quality={media.kind === "photo" ? undefined : 90}
             placeholder="blur"
-            className={`panel-in aspect-[16/7] w-full ${media.kind === "photo" ? "object-cover" : "object-cover object-top"}`}
+            className={`panel-in ${
+              media.kind === "photo" ? "aspect-[16/8] w-full object-cover" : "max-h-full w-auto max-w-full rounded-[8px] object-contain"
+            }`}
           />
         </div>
       )}

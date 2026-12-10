@@ -300,7 +300,7 @@ function BenefitsSection() {
 
 function ProcessSection() {
   return (
-    <section id="process" aria-labelledby="process-title" className="section-light border-y border-line py-20 sm:py-28">
+    <section id="process" aria-labelledby="process-title" className="section-light overflow-x-clip border-y border-line py-20 sm:py-28">
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Kicker>From review to go-live</Kicker>
