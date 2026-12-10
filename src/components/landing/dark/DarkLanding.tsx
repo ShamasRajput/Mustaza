@@ -361,6 +361,7 @@ function TrustSection() {
               <div key={o.city} className="group relative min-h-[240px] overflow-hidden bg-surface p-8">
                 <Image
                   src={o.city === "London" ? photos.london : photos.karachi}
+                  quality={85}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 320px, 100vw"
@@ -414,7 +415,7 @@ function FAQSection() {
 function FinalConversion() {
   return (
     <section id="contact" aria-labelledby="final-title" className="relative isolate overflow-hidden py-24 sm:py-32">
-      <Image src={photos.karachi} alt="" fill sizes="100vw" placeholder="blur" className="-z-20 object-cover" />
+      <Image src={photos.karachi} alt="" fill sizes="100vw" quality={85} placeholder="blur" className="-z-20 object-cover" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10"

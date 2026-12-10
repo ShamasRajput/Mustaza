@@ -31,6 +31,7 @@ export function PhotoBand({
         alt=""
         fill
         sizes="100vw"
+        quality={85}
         placeholder="blur"
         className="-z-20 object-cover"
         style={{ objectPosition: position }}

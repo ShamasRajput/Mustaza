@@ -8,7 +8,7 @@ export function HeroMedia({ media, className = "", eager = false }: { media: Med
   if (media.kind === "screen") {
     return (
       <ScreenFrame label={media.label ?? "Easy Invoicing"} className={className}>
-        <Image src={media.image} alt={media.alt} sizes={sizes} quality={90} placeholder="blur" loading={eager ? "eager" : undefined} className="h-auto w-full" />
+        <Image src={media.image} alt={media.alt} sizes={sizes} quality={95} placeholder="blur" loading={eager ? "eager" : undefined} className="h-auto w-full" />
       </ScreenFrame>
     );
   }
@@ -29,7 +29,7 @@ export function HeroMedia({ media, className = "", eager = false }: { media: Med
           src={media.image}
           alt={media.alt}
           sizes={sizes}
-          quality={90}
+          quality={95}
           placeholder="blur"
           loading={eager ? "eager" : undefined}
           className="h-auto w-full rounded-[14px] shadow-[0_40px_90px_-40px_rgba(31,85,245,0.65)]"
@@ -43,6 +43,7 @@ export function HeroMedia({ media, className = "", eager = false }: { media: Med
         src={media.image}
         alt={media.alt}
         sizes={sizes}
+        quality={85}
         placeholder="blur"
         loading={eager ? "eager" : undefined}
         className="h-auto w-full"

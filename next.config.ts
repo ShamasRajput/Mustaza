@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  // 90 keeps text in product screenshots sharp; photos use the default 75.
-  images: { qualities: [75, 90] },
+  // 95 keeps text in product screenshots and mockups sharp; 85 for photos.
+  images: { qualities: [85, 95] },
   partialPrefetching: true,
   turbopack: {
     rules: {

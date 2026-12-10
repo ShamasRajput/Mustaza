@@ -12,13 +12,13 @@ import karachi from "@/assets/photos/karachi-night.jpg";
 import london from "@/assets/photos/london-night.jpg";
 import dubai from "@/assets/photos/dubai.jpg";
 import accounting from "@/assets/photos/accounting.jpg";
-import easyInvoicing from "@/assets/mockups/easy-invoicing.webp";
-import erpnextDashboard from "@/assets/mockups/erpnext-dashboard.webp";
-import fbrVsSrb from "@/assets/mockups/fbr-vs-srb.webp";
-import fbrInvoice from "@/assets/mockups/fbr-invoice.webp";
-import hrPayroll from "@/assets/mockups/hr-payroll.webp";
-import srbPos from "@/assets/mockups/srb-pos.webp";
-import uaeEInvoicing from "@/assets/mockups/uae-e-invoicing.webp";
+import easyInvoicing from "@/assets/mockups/easy-invoicing.png";
+import erpnextDashboard from "@/assets/mockups/erpnext-dashboard.png";
+import fbrVsSrb from "@/assets/mockups/fbr-vs-srb.png";
+import fbrInvoice from "@/assets/mockups/fbr-invoice.png";
+import hrPayroll from "@/assets/mockups/hr-payroll.png";
+import srbPos from "@/assets/mockups/srb-pos.png";
+import uaeEInvoicing from "@/assets/mockups/uae-e-invoicing.png";
 
 /**
  * Header images for inner pages, keyed by path.

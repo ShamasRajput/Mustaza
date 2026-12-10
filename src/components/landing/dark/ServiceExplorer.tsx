@@ -105,7 +105,7 @@ function ServiceDetail({ service, compact }: { service: Service; compact?: boole
             src={media.image}
             alt={media.alt}
             sizes="(min-width: 1024px) 640px, 100vw"
-            quality={media.kind === "photo" ? undefined : 90}
+            quality={media.kind === "photo" ? 85 : 95}
             placeholder="blur"
             className={`panel-in ${
               media.kind === "photo" ? "aspect-[16/8] w-full object-cover" : "max-h-full w-auto max-w-full rounded-[8px] object-contain"

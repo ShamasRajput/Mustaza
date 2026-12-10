@@ -48,6 +48,7 @@ export default function ServicesPage() {
                           src={media.image}
                           alt=""
                           sizes="(min-width: 768px) 50vw, 100vw"
+                          quality={85}
                           placeholder="blur"
                           className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
@@ -60,7 +61,7 @@ export default function ServicesPage() {
                           src={media.image}
                           alt=""
                           sizes="(min-width: 768px) 45vw, 90vw"
-                          quality={90}
+                          quality={95}
                           placeholder="blur"
                           className="max-h-full w-auto max-w-full rounded-[10px] object-contain shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition-transform duration-700 group-hover:scale-[1.02]"
                         />

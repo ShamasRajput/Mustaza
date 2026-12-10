@@ -116,7 +116,7 @@ export function OnePageShowcase() {
             src={fullPage}
             alt="Full Easy Invoicing invoice page: invoice and buyer details, items and totals, then quick customer and quick item forms on the same page"
             sizes="(min-width: 1024px) 680px, 100vw"
-            quality={90}
+            quality={95}
             placeholder="blur"
             className="h-auto w-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
             style={{ transform: `translateY(${shift})` }}
