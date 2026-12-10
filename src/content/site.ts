@@ -14,6 +14,8 @@ export const site = {
   description:
     "FBR digital invoicing, SRB integration, ERPNext, billing and HR software for growing businesses. Set up, connected and supported by engineers in Karachi and London.",
   email: "info@mustaza.com",
+  /** Shown beside the "Talk to us" form; enquiries are also emailed here */
+  enquiryEmail: "mustaza796@gmail.com",
   phoneDisplay: "0325-6068305",
   phoneE164: "+923256068305",
   whatsappNumber: "923256068305",

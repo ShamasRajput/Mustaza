@@ -22,7 +22,7 @@ import { site } from "@/content/site";
  */
 
 /** Where enquiries are emailed unless ENQUIRY_EMAIL_TO overrides it. */
-const ENQUIRY_EMAIL_TO_DEFAULT = "mustaza796@gmail.com";
+const ENQUIRY_EMAIL_TO_DEFAULT = site.enquiryEmail;
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_PER_WINDOW = 5;

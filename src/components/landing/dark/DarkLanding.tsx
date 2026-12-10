@@ -439,7 +439,7 @@ function FinalConversion() {
               </a>
               <p className="font-mono text-sm text-muted">
                 <a href={telHref} className="hover:text-ink">{site.phoneDisplay}</a> ·{" "}
-                <a href={`mailto:${site.email}`} className="hover:text-ink">{site.email}</a>
+                <a href={`mailto:${site.enquiryEmail}`} className="break-all hover:text-ink">{site.enquiryEmail}</a>
               </p>
             </div>
           </div>
