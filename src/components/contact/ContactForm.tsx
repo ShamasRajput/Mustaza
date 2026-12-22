@@ -175,15 +175,15 @@ export function ContactForm({
           </p>
         )}
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-wa">
             <WhatsAppIcon className="h-5 w-5" /> Continue on WhatsApp
           </a>
           {onDone ? (
-            <button type="button" className="btn btn-outline" onClick={onDone}>
+            <button type="button" className="btn btn-cta btn-outline" onClick={onDone}>
               Back to the page
             </button>
           ) : (
-            <button type="button" className="btn btn-outline" onClick={reset}>
+            <button type="button" className="btn btn-cta btn-outline" onClick={reset}>
               Send another enquiry
             </button>
           )}
@@ -333,7 +333,7 @@ export function ContactForm({
         <p className="text-xs text-muted">
           We only use your details to reply to this enquiry.
         </p>
-        <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={submitting}>
+        <button type="submit" className="btn btn-cta btn-primary sm:flex-none" disabled={submitting}>
           {submitting ? (
             <>
               <span

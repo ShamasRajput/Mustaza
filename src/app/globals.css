@@ -161,6 +161,20 @@ p {
       transform 160ms ease;
     cursor: pointer;
   }
+  /* Standard size for every call-to-action in page content: full width on
+     phones, one fixed width from 640px up. Pairs therefore always match. */
+  .btn-cta {
+    width: 100%;
+  }
+  @media (min-width: 640px) {
+    .btn-cta {
+      width: 18.5rem;
+      max-width: 100%;
+    }
+  }
+  .btn > svg {
+    flex: none;
+  }
   .btn:active {
     transform: translateY(1px);
   }

@@ -17,8 +17,8 @@ export default function NotFound() {
           The link may be old or mistyped. Try our services, or tell us what you were looking for.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Link href="/services" className="btn btn-primary">See all services</Link>
-          <ContactTrigger intent="general" source="404" className="btn btn-outline">
+          <Link href="/services" className="btn btn-cta btn-primary">See all services</Link>
+          <ContactTrigger intent="general" source="404" className="btn btn-cta btn-outline">
             Ask us directly
           </ContactTrigger>
         </div>

@@ -28,10 +28,10 @@ export function Footer() {
             <LogoMark className="h-10 text-on-navy" />
             <p className="mt-5 max-w-sm font-display text-2xl font-bold leading-snug">{site.tagline}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <ContactTrigger intent="callback" source="footer" className="btn btn-primary">
+              <ContactTrigger intent="callback" source="footer" className="btn btn-cta btn-primary">
                 Request a callback
               </ContactTrigger>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-whatsapp">
                 <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> WhatsApp us
               </a>
             </div>

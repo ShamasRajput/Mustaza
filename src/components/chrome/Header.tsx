@@ -30,11 +30,11 @@ export function Header() {
             href={telHref}
             aria-label={`Call ${site.phoneDisplay}`}
             title={`Call ${site.phoneDisplay}`}
-            className="call-btn inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors"
+            className="call-btn inline-flex h-12 w-12 items-center justify-center rounded-full text-ink transition-colors"
           >
             <PhoneIcon className="h-[18px] w-[18px]" />
           </a>
-          <ContactTrigger intent="review" source="header" className="btn btn-primary hidden min-h-[2.75rem] px-5 text-[0.95rem] sm:inline-flex">
+          <ContactTrigger intent="review" source="header" className="btn btn-primary hidden sm:inline-flex">
             Free FBR review
           </ContactTrigger>
           <Suspense fallback={null}>

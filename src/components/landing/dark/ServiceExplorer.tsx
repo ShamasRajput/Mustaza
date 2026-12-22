@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
-import Image from "next/image";
+import { MediaBox } from "@/components/visuals/MediaBox";
 import type { Service } from "@/content/site";
 import { pageMedia } from "@/content/media";
 
@@ -94,24 +94,13 @@ function ServiceDetail({ service, compact }: { service: Service; compact?: boole
   return (
     <div>
       {media && (
-        <div
-          className={`relative mb-7 overflow-hidden rounded-[14px] ring-1 ring-line ${
-            media.kind === "photo" ? "" : "flex aspect-[16/8] items-center justify-center bg-[#081232] p-4"
-          }`}
-        >
-          {/* photos fill the box; product mockups and screenshots are shown whole */}
-          <Image
-            key={service.slug}
-            src={media.image}
-            alt={media.alt}
-            sizes="(min-width: 1024px) 640px, 100vw"
-            quality={media.kind === "photo" ? 85 : 95}
-            placeholder="blur"
-            className={`panel-in ${
-              media.kind === "photo" ? "aspect-[16/8] w-full object-cover" : "max-h-full w-auto max-w-full rounded-[8px] object-contain"
-            }`}
-          />
-        </div>
+        <MediaBox
+          key={service.slug}
+          media={media}
+          sizes="(min-width: 1024px) 640px, 100vw"
+          className="mb-7 rounded-[14px] ring-1 ring-line"
+          imageClassName="panel-in"
+        />
       )}
       <p className="font-mono text-xs uppercase tracking-wide text-highlight">{service.badge}</p>
       {!compact && <h3 className="mt-3 text-3xl">{service.title}</h3>}
@@ -123,7 +112,7 @@ function ServiceDetail({ service, compact }: { service: Service; compact?: boole
         ))}
       </ul>
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <ContactTrigger service={service.name} source={`services:${service.slug}`} className="btn btn-primary">
+        <ContactTrigger service={service.name} source={`services:${service.slug}`} className="btn btn-cta btn-primary">
           Discuss {service.name} <span className="arrow" aria-hidden="true">→</span>
         </ContactTrigger>
         <Link href={service.href} className="link-underline font-semibold text-link">

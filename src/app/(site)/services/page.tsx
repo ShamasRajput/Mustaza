@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { CtaPanel, PageHero } from "@/components/pages/PageParts";
 import { pageMedia, photos } from "@/content/media";
+import { MediaBox } from "@/components/visuals/MediaBox";
 import { PhotoBand } from "@/components/visuals/PhotoBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { services } from "@/content/site";
@@ -42,31 +42,12 @@ export default function ServicesPage() {
                     aria-hidden="true"
                     className="group relative -mx-8 -mt-8 mb-8 block overflow-hidden sm:-mx-10 sm:-mt-10"
                   >
-                    {media.kind === "photo" ? (
-                      <>
-                        <Image
-                          src={media.image}
-                          alt=""
-                          sizes="(min-width: 768px) 50vw, 100vw"
-                          quality={85}
-                          placeholder="blur"
-                          className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                        />
-                        <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(12,23,57,0.6))]" />
-                      </>
-                    ) : (
-                      // Product mockups and screenshots are shown whole, never cropped.
-                      <span className="flex aspect-[16/9] items-center justify-center bg-[radial-gradient(80%_80%_at_50%_30%,rgba(61,107,255,0.18),transparent_70%),#081232] p-5 sm:p-7">
-                        <Image
-                          src={media.image}
-                          alt=""
-                          sizes="(min-width: 768px) 45vw, 90vw"
-                          quality={95}
-                          placeholder="blur"
-                          className="max-h-full w-auto max-w-full rounded-[10px] object-contain shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition-transform duration-700 group-hover:scale-[1.02]"
-                        />
-                      </span>
-                    )}
+                    <MediaBox
+                      media={media}
+                      alt=""
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      imageClassName="transition-transform duration-700 group-hover:scale-[1.02]"
+                    />
                   </Link>
                 )}
                 <div className="flex items-baseline justify-between gap-4">
@@ -80,7 +61,7 @@ export default function ServicesPage() {
                 </h2>
                 <p className="mt-4 flex-1 text-muted">{s.summary}</p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <Link href={s.href} className="btn btn-outline">
+                  <Link href={s.href} className="btn btn-cta btn-outline">
                     Explore {s.name}
                   </Link>
                   <ContactTrigger service={s.name} source={`page:/services:${s.slug}`} className="link-underline font-semibold text-link">

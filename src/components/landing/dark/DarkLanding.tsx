@@ -89,13 +89,13 @@ function HeroSection() {
             Billing and ERP software that reports every invoice to FBR, SRB or the UAE FTA. We set it up and support
             you.
           </p>
-          <div className="rise mt-[clamp(1rem,3.6svh,2.25rem)] grid grid-cols-2 gap-3 [--d:380ms] sm:flex sm:flex-row">
-            <ContactTrigger intent="review" source="hero-dark" className="btn btn-primary px-3 text-base sm:px-[1.4rem]">
+          <div className="rise mt-[clamp(1rem,3.6svh,2.25rem)] grid grid-cols-2 gap-3 [--d:380ms] sm:flex sm:flex-wrap">
+            <ContactTrigger intent="review" source="hero-dark" className="btn btn-cta btn-primary px-3 sm:px-[1.4rem]">
               <span className="sm:hidden">Free review</span>
               <span className="hidden sm:inline">Get a free compliance review</span>{" "}
               <span className="arrow" aria-hidden="true">→</span>
             </ContactTrigger>
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp px-3 text-base sm:px-[1.4rem]">
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-whatsapp px-3 sm:px-[1.4rem]">
               <WhatsAppIcon className="h-5 w-5 text-[#25d366]" />
               <span className="sm:hidden">WhatsApp</span>
               <span className="hidden sm:inline">Ask an expert on WhatsApp</span>
@@ -235,10 +235,10 @@ function GrowthBand() {
             Same software, same FBR connection. No per-user licence fees.
           </p>
           <div data-reveal="" className="mt-9 flex flex-wrap gap-3">
-            <ContactTrigger intent="trial" source="growth-band" className="btn btn-primary">
+            <ContactTrigger intent="trial" source="growth-band" className="btn btn-cta btn-primary">
               Start a 30-day free trial <span className="arrow" aria-hidden="true">→</span>
             </ContactTrigger>
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-whatsapp">
               <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
             </a>
           </div>
@@ -284,10 +284,10 @@ function BenefitsSection() {
           ))}
         </ol>
         <div className="mt-24 flex flex-wrap items-center gap-4">
-          <ContactTrigger intent="callback" source="why-dark" className="btn btn-primary">
+          <ContactTrigger intent="callback" source="why-dark" className="btn btn-cta btn-primary">
             Request a callback
           </ContactTrigger>
-          <a href={telHref} className="btn btn-outline">
+          <a href={telHref} className="btn btn-cta btn-outline">
             <PhoneIcon className="h-5 w-5" /> {site.phoneDisplay}
           </a>
         </div>
@@ -307,7 +307,7 @@ function ProcessSection() {
           <h2 data-reveal="" id="process-title" className="mt-5 text-4xl text-ink sm:text-5xl">
             Four steps. Usually one day for FBR.
           </h2>
-          <ContactTrigger intent="review" source="process-dark" className="btn btn-primary mt-9">
+          <ContactTrigger intent="review" source="process-dark" className="btn btn-cta btn-primary mt-9">
             Book step one <span className="arrow" aria-hidden="true">→</span>
           </ContactTrigger>
           <figure data-reveal="" className="mt-12">
@@ -352,7 +352,7 @@ function TrustSection() {
               We don&apos;t name clients. We show you the system.
             </h2>
             <p className="mt-6 text-lg text-muted">Client data stays confidential. Book a live demo instead.</p>
-            <ContactTrigger intent="demo" source="trust-dark" className="btn btn-primary mt-9">
+            <ContactTrigger intent="demo" source="trust-dark" className="btn btn-cta btn-primary mt-9">
               Request a live demo
             </ContactTrigger>
           </div>
@@ -434,12 +434,12 @@ function FinalConversion() {
               </p>
             </div>
             <div className="space-y-4">
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full sm:w-auto">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-wa">
                 <WhatsAppIcon className="h-5 w-5" /> Prefer WhatsApp? Chat now
               </a>
               <p className="font-mono text-sm text-muted">
                 <a href={telHref} className="hover:text-ink">{site.phoneDisplay}</a> ·{" "}
-                <a href={`mailto:${site.enquiryEmail}`} className="break-all hover:text-ink">{site.enquiryEmail}</a>
+                <a href={`mailto:${site.email}`} className="break-all hover:text-ink">{site.email}</a>
               </p>
             </div>
           </div>

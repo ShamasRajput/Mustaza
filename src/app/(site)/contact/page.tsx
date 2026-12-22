@@ -8,7 +8,7 @@ import { mailHref, telHref, whatsappUrl } from "@/lib/whatsapp";
 export const metadata = pageMetadata({
   title: "Contact Mustaza: Karachi and London",
   description:
-    "Call or WhatsApp 0325-6068305, email mustaza796@gmail.com, or send an enquiry. We reply within one working day and can usually start your free trial the same day.",
+    "Call or WhatsApp 0325-6068305, email info@mustaza.com, or send an enquiry. We reply within one working day and can usually start your free trial the same day.",
   path: "/contact",
 });
 
@@ -30,11 +30,11 @@ export default function ContactPage() {
               {site.responseTime} and can usually get you started on a 30-day free trial the same day.
             </p>
 
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-wa">
                 <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
               </a>
-              <a href={telHref} className="btn btn-outline">
+              <a href={telHref} className="btn btn-cta btn-outline">
                 <PhoneIcon className="h-5 w-5" /> {site.phoneDisplay}
               </a>
             </div>

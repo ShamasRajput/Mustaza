@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionTitle eyebrow="How we deliver" title="Our process" />
-            <ContactTrigger intent="trial" service={s.name} source={`page:${s.href}:process`} className="btn btn-primary mt-8">
+            <ContactTrigger intent="trial" service={s.name} source={`page:${s.href}:process`} className="btn btn-cta btn-primary mt-8">
               Start a free 30-day trial
             </ContactTrigger>
             {processMedia[s.slug] && <HeroMedia media={processMedia[s.slug]} className="mt-10" />}
@@ -103,7 +103,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionTitle eyebrow="FAQs" title="Questions answered" />
-            <ContactTrigger intent="general" service={s.name} source={`page:${s.href}:faq`} className="btn btn-outline mt-8">
+            <ContactTrigger intent="general" service={s.name} source={`page:${s.href}:faq`} className="btn btn-cta btn-outline mt-8">
               Ask an engineer
             </ContactTrigger>
           </div>

@@ -47,7 +47,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               <Link href={post.relatedHref} className="link-underline font-semibold text-link">
                 {post.relatedLabel} →
               </Link>
-              <ContactTrigger intent="general" source={`blog:${post.slug}`} className="btn btn-primary">
+              <ContactTrigger intent="general" source={`blog:${post.slug}`} className="btn btn-cta btn-primary">
                 Ask an engineer
               </ContactTrigger>
             </div>

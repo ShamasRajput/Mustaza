@@ -77,7 +77,13 @@ export const processMedia: Record<string, Media> = {
   "custom-app-development": photo(erpInstall, "Engineer guiding a client through software on his laptop"),
 };
 
-export type GalleryItem = { image: StaticImageData; title: string; desc: string; alt: string; label: string };
+export type GalleryItem = { image: StaticImageData; title: string; desc: string; alt: string;
+  label: string;
+  /** Continues the app background below captures shorter than the 16:10 frame */
+  backdrop?: string;
+  /** Mask that melts the capture's bottom edge into the backdrop */
+  mask?: string;
+};
 
 const shots = {
   invoices: {
@@ -86,6 +92,8 @@ const shots = {
     desc: "Customers, amounts and payment status at a glance.",
     alt: "Easy Invoicing sales invoice list with paid and unpaid status",
     label: "Easy Invoicing · Sales Invoices",
+    backdrop: "linear-gradient(90deg, #022c5a 16.8%, #e2ecfd 16.8%)",
+    mask: "linear-gradient(180deg, #000 80%, transparent 84.3%)",
   },
   excel: {
     image: excelUploader,
@@ -93,6 +101,7 @@ const shots = {
     desc: "Drop in an .xlsx or CSV file. A sample format is one click away.",
     alt: "Easy Invoicing Excel and CSV bulk uploader with file dropzone",
     label: "Easy Invoicing · Excel Uploader",
+    backdrop: "linear-gradient(90deg, #0b1723 17.5%, #f0f4f9 17.5%)",
   },
   bulk: {
     image: bulkReport,
@@ -100,6 +109,7 @@ const shots = {
     desc: "Filter by date and FBR status, then report in bulk.",
     alt: "Easy Invoicing bulk report screen with date and FBR status filters",
     label: "Easy Invoicing · Bulk Report",
+    backdrop: "linear-gradient(90deg, #0b1723 17.5%, #f0f4f9 17.5%)",
   },
   saleTypes: {
     image: saleTypes,

@@ -61,7 +61,7 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-          <ContactTrigger intent="callback" source="page:/about:offices" className="btn btn-primary mt-10">
+          <ContactTrigger intent="callback" source="page:/about:offices" className="btn btn-cta btn-primary mt-10">
             Request a callback
           </ContactTrigger>
         </div>

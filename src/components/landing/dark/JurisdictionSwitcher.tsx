@@ -95,7 +95,7 @@ export function JurisdictionSwitcher() {
             service={tab.service}
             intent="review"
             source={`jurisdiction:${tab.key}`}
-            className="btn btn-primary mt-8"
+            className="btn btn-cta btn-primary mt-8"
           >
             Check my {tab.label} setup <span className="arrow" aria-hidden="true">→</span>
           </ContactTrigger>

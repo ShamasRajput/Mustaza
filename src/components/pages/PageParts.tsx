@@ -75,15 +75,15 @@ export function PageHero({
             <h1 className={`rise mt-4 max-w-4xl text-4xl [--d:80ms] sm:text-5xl ${media ? "lg:text-[3.4rem]" : "lg:text-6xl"}`}>{title}</h1>
             <p className="rise mt-6 max-w-3xl text-lg text-muted [--d:180ms] sm:text-xl">{lead}</p>
             {meta && <div className="rise mt-6 max-w-3xl font-mono text-xs leading-relaxed text-muted [--d:240ms]">{meta}</div>}
-            <div className="rise mt-9 flex flex-col gap-3 [--d:300ms] sm:flex-row">
-              <ContactTrigger intent={intent} service={service} source={source} className="btn btn-primary">
+            <div className="rise mt-9 flex flex-wrap gap-3 [--d:300ms]">
+              <ContactTrigger intent={intent} service={service} source={source} className="btn btn-cta btn-primary">
                 {primaryLabel} <span className="arrow" aria-hidden="true">→</span>
               </ContactTrigger>
               <a
                 href={whatsappUrlFor(service ?? "your services")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-whatsapp"
+                className="btn btn-cta btn-whatsapp"
               >
                 <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
               </a>
@@ -129,18 +129,18 @@ export function CtaPanel({
                 "radial-gradient(45% 70% at 100% 100%, rgba(125,162,255,0.35), transparent 70%), linear-gradient(180deg, rgba(255,255,255,0.06), transparent 30%)",
             }}
           />
-          <div className="relative max-w-3xl">
+          <div className="relative mx-auto max-w-3xl text-center">
             <h2 className="text-3xl text-white sm:text-5xl">{title}</h2>
             <p className="mt-5 text-lg text-on-navy-muted">{text}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ContactTrigger intent={intent} service={service} source={source} className="btn btn-primary">
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <ContactTrigger intent={intent} service={service} source={source} className="btn btn-cta btn-primary">
                 {label} <span className="arrow" aria-hidden="true">→</span>
               </ContactTrigger>
               <a
                 href={whatsappUrlFor(service ?? "your services")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-wa"
+                className="btn btn-cta btn-wa"
               >
                 <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
               </a>

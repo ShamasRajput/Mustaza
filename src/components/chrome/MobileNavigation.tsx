@@ -52,7 +52,7 @@ export function MobileNavigation() {
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-brand border border-line text-ink"
+        className="inline-flex h-12 w-12 items-center justify-center rounded-brand border border-line text-ink"
       >
         {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
       </button>

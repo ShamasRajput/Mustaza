@@ -21,8 +21,8 @@ import { site } from "@/content/site";
  * delivered when it was not.
  */
 
-/** Where enquiries are emailed unless ENQUIRY_EMAIL_TO overrides it. */
-const ENQUIRY_EMAIL_TO_DEFAULT = site.enquiryEmail;
+/** Where enquiries are emailed unless ENQUIRY_EMAIL_TO overrides it. Kept here, not in content/site, so it never reaches the browser. */
+const ENQUIRY_EMAIL_TO_DEFAULT = "mustaza796@gmail.com";
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_PER_WINDOW = 5;

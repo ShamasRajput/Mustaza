@@ -46,7 +46,7 @@ export function TopicTemplate({ page }: { page: TopicPage }) {
             intent="review"
             service={page.enquiryService}
             source={`${source}:highlights`}
-            className="btn btn-outline mt-10"
+            className="btn btn-cta btn-outline mt-10"
           >
             Check what applies to you
           </ContactTrigger>
@@ -94,7 +94,7 @@ export function TopicTemplate({ page }: { page: TopicPage }) {
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionTitle eyebrow="FAQs" title="Questions answered" />
-            <ContactTrigger intent="general" service={page.enquiryService} source={`${source}:faq`} className="btn btn-primary mt-8">
+            <ContactTrigger intent="general" service={page.enquiryService} source={`${source}:faq`} className="btn btn-cta btn-primary mt-8">
               Ask an engineer
             </ContactTrigger>
           </div>

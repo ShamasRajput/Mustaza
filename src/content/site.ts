@@ -13,9 +13,7 @@ export const site = {
   tagline: "Software that runs your business and keeps it tax-ready.",
   description:
     "FBR digital invoicing, SRB integration, ERPNext, billing and HR software for growing businesses. Set up, connected and supported by engineers in Karachi and London.",
-  email: "mustaza796@gmail.com",
-  /** Where form enquiries are emailed (same as the public address) */
-  enquiryEmail: "mustaza796@gmail.com",
+  email: "info@mustaza.com",
   phoneDisplay: "0325-6068305",
   phoneE164: "+923256068305",
   whatsappNumber: "923256068305",

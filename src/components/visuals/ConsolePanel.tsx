@@ -38,11 +38,11 @@ export function ConsolePanel({ children, className = "" }: { children: React.Rea
 
             {/* header */}
             <div className="relative flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
-              <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.05em] text-[#a6b3d6]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#6ee7b7] shadow-[0_0_8px_#6ee7b7]" />
-                Invoice reporting
+              <span className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap font-mono text-[10.5px] uppercase tracking-[0.05em] text-[#a6b3d6]">
+                <span className="h-1.5 w-1.5 flex-none rounded-full bg-[#6ee7b7] shadow-[0_0_8px_#6ee7b7]" />
+                <span className="truncate">Invoice reporting</span>
               </span>
-              <span className="flex gap-1.5 font-mono text-[10px]">
+              <span className="flex flex-none gap-1.5 font-mono text-[10px]">
                 <span className="rounded-md border border-[#8fa9ff]/30 px-1.5 py-0.5 text-[#b3c5ff]">FBR</span>
                 <span className="rounded-md border border-[#38bdf8]/30 px-1.5 py-0.5 text-[#7dd3fc]">SRB</span>
                 <span className="rounded-md border border-[#34d399]/30 px-1.5 py-0.5 text-[#6ee7b7]">FTA</span>
