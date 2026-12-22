@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
+import { WhatsAppIcon } from "@/components/icons";
 import { FaqList } from "@/components/ui/FaqList";
 import { Reveal } from "@/components/ui/Reveal";
 import { ConsolePanel } from "@/components/visuals/ConsolePanel";
@@ -10,27 +10,16 @@ import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { JurisdictionSwitcher } from "./JurisdictionSwitcher";
 import { ServiceExplorer } from "./ServiceExplorer";
 import { OnePageShowcase } from "@/components/landing/OnePageShowcase";
-import { HeroMedia } from "@/components/pages/HeroMedia";
-import Image from "next/image";
-import { mockups, photos } from "@/content/media";
-import {
-  facts,
-  fbrSources,
-  integrationSteps,
-  landingFaqs,
-  offices,
-  reasons,
-  services,
-  site,
-  stack,
-} from "@/content/site";
-import { telHref, whatsappUrl } from "@/lib/whatsapp";
+import { facts, landingFaqs, landingReasons, services, site } from "@/content/site";
+import { mailHref, telHref, whatsappUrl } from "@/lib/whatsapp";
+
+/** Questions shown above the form; the FAQ structured data must match them. */
+const homeFaqs = landingFaqs.slice(0, 3);
 
 /**
- * Landing B — "Lamplight" (dark).
- * Deep navy, light coming through the dome arch of the logo, gold used
- * sparingly for action and emphasis. Interactive where the light page is
- * printed: jurisdiction tabs, a service explorer, an inline form at the end.
+ * Home page: six sections, one job each. Hero, who you report to, the
+ * software, a product demo, why Mustaza, and questions + enquiry form.
+ * One heading size, one spacing step and at most one button per section.
  */
 export function DarkLanding() {
   return (
@@ -43,21 +32,16 @@ export function DarkLanding() {
       </div>
       <JurisdictionSection />
       <ServicesSection />
-      <OnePageSection />
-      <GrowthBand />
-      <BenefitsSection />
-      <ProcessSection />
-      <TrustSection />
-      <FAQSection />
-      <FinalConversion />
-      <FaqJsonLd faqs={landingFaqs.slice(0, 4)} />
+      <DemoSection />
+      <WhySection />
+      <ContactSection />
+      <FaqJsonLd faqs={homeFaqs} />
     </>
   );
 }
 
-function Kicker({ children }: { children: React.ReactNode }) {
-  return <p data-reveal="" className="text-[0.8rem] font-semibold uppercase tracking-[0.03em] text-highlight">{children}</p>;
-}
+const SECTION = "py-20 sm:py-28";
+const HEADING = "max-w-3xl text-3xl text-ink sm:text-5xl";
 
 /* ---------------- Attention ---------------- */
 
@@ -77,7 +61,7 @@ function HeroSection() {
 
       <div className="container-x relative grid flex-1 grid-cols-1 items-center gap-8 pt-[clamp(0.75rem,3.5svh,3rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:pt-[clamp(1rem,3svh,2.5rem)]">
         <div className="lg:self-center lg:pb-[clamp(1rem,4svh,3rem)]">
-          <Kicker>FBR · SRB · UAE FTA — Karachi &amp; London</Kicker>
+          <p className="text-[0.8rem] font-semibold uppercase tracking-[0.03em] text-highlight">FBR · SRB · UAE FTA</p>
           <h1
             id="hero-title"
             className="mt-[clamp(0.75rem,2.5svh,1.5rem)] text-[clamp(2rem,5.6svh,2.4rem)] leading-[1.08] text-white sm:text-[clamp(2.4rem,6svh,3.4rem)] lg:text-[clamp(2.6rem,6.4svh,3.9rem)]"
@@ -86,8 +70,7 @@ function HeroSection() {
             <span className="rise mt-1 block [--d:180ms] sm:whitespace-nowrap"><span className="text-sheen text-highlight">Stay tax&#8209;ready.</span></span>
           </h1>
           <p className="rise mt-[clamp(0.75rem,3svh,1.75rem)] max-w-[34rem] text-base leading-relaxed text-muted [--d:280ms] sm:text-lg lg:text-xl">
-            Billing and ERP software that reports every invoice to FBR, SRB or the UAE FTA. We set it up and support
-            you.
+            Billing and ERP software that reports every invoice to FBR, SRB or the UAE FTA.
           </p>
           <div className="rise mt-[clamp(1rem,3.6svh,2.25rem)] grid grid-cols-2 gap-3 [--d:380ms] sm:flex sm:flex-wrap">
             <ContactTrigger intent="review" source="hero-dark" className="btn btn-cta btn-primary px-3 sm:px-[1.4rem]">
@@ -101,12 +84,6 @@ function HeroSection() {
               <span className="hidden sm:inline">Ask an expert on WhatsApp</span>
             </a>
           </div>
-          <p className="rise mt-[clamp(0.75rem,2.5svh,1.5rem)] hidden text-sm text-muted [--d:460ms] sm:block">
-            Prefer to try it first?{" "}
-            <ContactTrigger intent="trial" source="hero-dark-trial" className="link-underline font-semibold text-ink">
-              Start a 30-day free trial
-            </ContactTrigger>
-          </p>
         </div>
 
         <ConsolePanel className="panel-in mb-4 ml-auto hidden aspect-[5/6] h-[clamp(300px,calc(94svh_-_14rem),530px)] [--d:250ms] lg:block">
@@ -132,11 +109,11 @@ function HeroSection() {
 
       {/* facts band on the "ground" */}
       <div className="relative bg-bg-alt">
-        <dl className="container-x grid grid-cols-2 gap-y-[clamp(1rem,3svh,2rem)] pb-[clamp(1.25rem,4.5svh,4rem)] pt-2 lg:grid-cols-4">
-          {facts.map((f, i) => (
-            <div key={f.label} data-reveal="" style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className={`pr-4 ${i % 2 === 1 ? "border-l border-line pl-5 lg:pl-8" : ""} ${i === 2 ? "lg:border-l lg:border-line lg:pl-8" : ""}`}>
-              <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.03em] text-highlight">{f.label}</dt>
-              <dd className="mt-1.5 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[clamp(1.4rem,3.6svh,1.75rem)]">{f.value}</dd>
+        <dl className="container-x grid grid-cols-3 gap-4 pb-[clamp(1.25rem,4.5svh,4rem)] pt-2 sm:gap-8">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt className="text-xs text-muted sm:text-sm">{f.label}</dt>
+              <dd className="mt-1 font-display text-base font-semibold tracking-tight text-white sm:text-2xl">{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -145,41 +122,35 @@ function HeroSection() {
   );
 }
 
-/* ---------------- Interest ---------------- */
+/* ---------------- Who do you report to? ---------------- */
 
 function JurisdictionSection() {
   return (
-    <section id="compliance" aria-labelledby="jur-title" className="border-y border-line bg-bg-alt py-20 sm:py-28">
+    <section id="compliance" aria-labelledby="jur-title" className={`bg-bg-alt ${SECTION}`}>
       <div className="container-x">
-        <div className="max-w-3xl">
-          <Kicker>Who do you report to?</Kicker>
-          <h2 data-reveal="" id="jur-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-            Three tax authorities. One setup.
-          </h2>
-        </div>
-        <div data-reveal="" className="mt-14">
+        <h2 data-reveal="" id="jur-title" className={HEADING}>
+          Three tax authorities. One setup.
+        </h2>
+        <div data-reveal="" className="mt-12">
           <JurisdictionSwitcher />
         </div>
-        <p className="mt-12 max-w-3xl font-mono text-xs leading-relaxed text-muted">
-          Sources: {fbrSources} Confirm your liability with FBR/SRB or your tax adviser.
-        </p>
+        <p className="mt-10 text-sm text-muted">Please confirm your liability with FBR, SRB or your tax adviser.</p>
       </div>
     </section>
   );
 }
 
+/* ---------------- The software ---------------- */
+
 function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-title" className="section-light py-20 sm:py-28">
+    <section id="services" aria-labelledby="services-title" className={`section-light ${SECTION}`}>
       <div className="container-x">
-        <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <Kicker>The software</Kicker>
-            <h2 data-reveal="" id="services-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-              Pick where you are. We&apos;ll take it from there.
-            </h2>
-          </div>
-          <Link href="/services" className="link-underline font-semibold text-link">
+        <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <h2 data-reveal="" id="services-title" className={HEADING}>
+            Pick where you are. We&apos;ll take it from there.
+          </h2>
+          <Link href="/services" className="link-underline self-start whitespace-nowrap font-semibold text-link lg:self-auto">
             All services
           </Link>
         </div>
@@ -191,261 +162,83 @@ function ServicesSection() {
   );
 }
 
-function OnePageSection() {
+function DemoSection() {
   return (
-    <section id="one-page" aria-labelledby="onepage-title" className="relative overflow-hidden py-20 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/4 h-[520px] w-[520px] rounded-full opacity-50 blur-3xl"
-        style={{ background: "radial-gradient(circle, rgba(61,107,255,0.22), transparent 65%)" }}
-      />
-      <div className="container-x relative">
-        <div className="max-w-3xl">
-          <Kicker>Easy Invoicing</Kicker>
-          <h2 data-reveal="" id="onepage-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-            One page. No screen-hopping.
-          </h2>
-          <p data-reveal="" className="mt-5 text-lg text-muted">
-            Add a new customer or item without leaving the invoice.
-          </p>
-        </div>
-        <div data-reveal="" className="mt-12">
-          <OnePageShowcase />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function GrowthBand() {
-  return (
-    <section aria-labelledby="growth-title" className="relative overflow-hidden py-20 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full opacity-50 blur-3xl"
-        style={{ background: "radial-gradient(circle, rgba(61,107,255,0.22), transparent 65%)" }}
-      />
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-        <div>
-          <Kicker>Grows with you</Kicker>
-          <h2 data-reveal="" id="growth-title" className="mt-5 text-4xl text-ink sm:text-[3.4rem] sm:leading-[1.05]">
-            From one counter to every branch.
-          </h2>
-          <p data-reveal="" className="mt-5 text-lg text-muted">
-            Same software, same FBR connection. No per-user licence fees.
-          </p>
-          <div data-reveal="" className="mt-9 flex flex-wrap gap-3">
-            <ContactTrigger intent="trial" source="growth-band" className="btn btn-cta btn-primary">
-              Start a 30-day free trial <span className="arrow" aria-hidden="true">→</span>
-            </ContactTrigger>
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-whatsapp">
-              <WhatsAppIcon className="h-5 w-5 text-[#25d366]" /> Ask an expert on WhatsApp
-            </a>
-          </div>
-        </div>
-        <div data-reveal="">
-          <HeroMedia
-            media={{
-              kind: "graphic",
-              image: mockups.erpnextDashboard,
-              alt: "Mustaza ERPNext accounting dashboard with sales, expenses, quick shortcuts and key reports",
-            }}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Trust ---------------- */
-
-function BenefitsSection() {
-  return (
-    <section aria-labelledby="why-title" className="relative overflow-hidden border-y border-line py-20 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full opacity-40 blur-3xl"
-        style={{ background: "radial-gradient(circle, rgba(61,107,255,0.25), transparent 65%)" }}
-      />
-      <div className="container-x relative">
-        <Kicker>Why businesses choose Mustaza</Kicker>
-        <h2 data-reveal="" id="why-title" className="mt-5 max-w-4xl text-4xl text-ink sm:text-[3.4rem]">
-          Engineers who pick up. Software that works offline.
+    <section id="one-page" aria-labelledby="onepage-title" className={SECTION}>
+      <div className="container-x">
+        <h2 data-reveal="" id="onepage-title" className={HEADING}>
+          One page. No screen-hopping.
         </h2>
-        <ol className="mt-16 grid gap-y-12 md:grid-cols-2 md:gap-x-16">
-          {reasons.map((r, i) => (
-            <Reveal as="li" key={r.title} delay={i * 90} className={`flex gap-6 ${i % 2 === 1 ? "md:translate-y-14" : ""}`}>
-              <span className="font-display text-5xl font-semibold leading-none text-highlight/80">{i + 1}</span>
-              <div>
-                <h3 className="text-2xl text-ink">{r.title}</h3>
-                <p className="mt-2 text-muted">{r.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
-        <div className="mt-24 flex flex-wrap items-center gap-4">
-          <ContactTrigger intent="callback" source="why-dark" className="btn btn-cta btn-primary">
-            Request a callback
-          </ContactTrigger>
-          <a href={telHref} className="btn btn-cta btn-outline">
-            <PhoneIcon className="h-5 w-5" /> {site.phoneDisplay}
-          </a>
+        <p data-reveal="" className="mt-5 text-lg text-muted">
+          Add a new customer or item without leaving the invoice.
+        </p>
+        <div data-reveal="" className="mt-12">
+          <OnePageShowcase titlesOnly />
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Consideration ---------------- */
+/* ---------------- Why Mustaza ---------------- */
 
-function ProcessSection() {
+function WhySection() {
   return (
-    <section id="process" aria-labelledby="process-title" className="section-light overflow-x-clip border-y border-line py-20 sm:py-28">
-      <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Kicker>From review to go-live</Kicker>
-          <h2 data-reveal="" id="process-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-            Four steps. Usually one day for FBR.
+    <section id="about" aria-labelledby="why-title" className={`section-light ${SECTION}`}>
+      <div className="container-x">
+        <h2 data-reveal="" id="why-title" className={HEADING}>
+          Engineers who pick up the phone.
+        </h2>
+        <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+          {landingReasons.map((r, i) => (
+            <Reveal as="li" key={r.title} delay={i * 90}>
+              <h3 className="text-xl text-ink sm:text-2xl">{r.title}</h3>
+              <p className="mt-2 text-muted">{r.desc}</p>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="mt-12 text-muted">
+          We keep client names confidential.{" "}
+          <ContactTrigger intent="demo" source="why" className="link-underline font-semibold text-link">
+            Ask for a live demo instead
+          </ContactTrigger>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Questions, then the enquiry form ---------------- */
+
+function ContactSection() {
+  return (
+    <section id="contact" aria-labelledby="final-title" className={SECTION}>
+      <div className="container-x">
+        <div id="faq" className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <h2 data-reveal="" className={HEADING}>
+            Before you ask
           </h2>
-          <ContactTrigger intent="review" source="process-dark" className="btn btn-cta btn-primary mt-9">
-            Book step one <span className="arrow" aria-hidden="true">→</span>
-          </ContactTrigger>
-          <figure data-reveal="" className="mt-12">
-            <HeroMedia
-              media={{
-                kind: "graphic",
-                image: mockups.fbrInvoice,
-                alt: "Sample FBR digital tax invoice with line items, sales tax and the FBR QR code",
-              }}
-            />
-            <figcaption className="mt-3 font-mono text-xs text-muted">After go-live: every invoice carries FBR&apos;s number and QR code.</figcaption>
-          </figure>
+          <FaqList faqs={homeFaqs} />
         </div>
-        <ol className="relative border-l border-line pl-10">
-          {integrationSteps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 100} className="relative pb-14 last:pb-0">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[3.05rem] top-1 flex h-5 w-5 items-center justify-center rounded-full border border-highlight bg-bg"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-highlight" />
-              </span>
-              <p className="font-mono text-xs text-highlight">STEP 0{i + 1}</p>
-              <h3 className="mt-2 text-3xl text-ink">{s.title}</h3>
-              <p className="mt-3 max-w-md text-lg text-muted">{s.desc}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
 
-function TrustSection() {
-  return (
-    <section id="about" aria-labelledby="trust-title" className="border-y border-line bg-bg-alt py-20 sm:py-28">
-      <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div data-reveal="" className="mt-20 grid gap-10 rounded-[24px] bg-surface p-6 sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
-            <Kicker>On the record</Kicker>
-            <h2 data-reveal="" id="trust-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-              We don&apos;t name clients. We show you the system.
+            <h2 id="final-title" className="text-3xl text-ink sm:text-4xl">
+              Get a plan for your business
             </h2>
-            <p className="mt-6 text-lg text-muted">Client data stays confidential. Book a live demo instead.</p>
-            <ContactTrigger intent="demo" source="trust-dark" className="btn btn-cta btn-primary mt-9">
-              Request a live demo
-            </ContactTrigger>
+            <p className="mt-4 text-lg text-muted">
+              An engineer replies {site.responseTime} with a written price.
+            </p>
+            <ul className="mt-6 space-y-2 text-muted">
+              <li>
+                <a href={telHref} className="hover:text-ink">{site.phoneDisplay}</a>
+              </li>
+              <li>
+                <a href={mailHref} className="break-all hover:text-ink">{site.email}</a>
+              </li>
+            </ul>
           </div>
-          <div data-reveal="" className="grid gap-px overflow-hidden rounded-brand-lg border border-line bg-line sm:grid-cols-2">
-            {offices.map((o) => (
-              <div key={o.city} className="group relative min-h-[240px] overflow-hidden bg-surface p-8">
-                <Image
-                  src={o.city === "London" ? photos.london : photos.karachi}
-                  quality={85}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 320px, 100vw"
-                  className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,23,57,0.05),rgba(12,23,57,0.85)_85%)]" />
-                <div className="relative flex h-full flex-col justify-end">
-                  <p className="font-mono text-[11px] uppercase tracking-wide text-white/70">{o.country}</p>
-                  <p className="mt-2 font-display text-3xl font-bold text-white">{o.city}</p>
-                  <p className="mt-3 text-white/85">{o.address}</p>
-                </div>
-              </div>
-            ))}
-            <div className="bg-surface p-8 sm:col-span-2">
-              <p className="font-mono text-[11px] uppercase tracking-wide text-muted">Built on open technology</p>
-              <p className="mt-3 font-mono text-lg text-highlight">{stack.join("  ·  ")}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FAQSection() {
-  return (
-    <section id="faq" aria-labelledby="faq-title" className="section-light py-20 sm:py-28">
-      <div className="container-x">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Kicker>Common questions</Kicker>
-            <h2 data-reveal="" id="faq-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-              Before you ask
-            </h2>
-          </div>
-          <ContactTrigger intent="general" source="faq-dark" className="link-underline self-start font-semibold text-link md:self-auto">
-            Have a different question? Ask an engineer →
-          </ContactTrigger>
-        </div>
-        <div data-reveal="" className="mt-12 grid gap-x-14 md:grid-cols-2">
-          <FaqList faqs={landingFaqs.slice(0, 2)} />
-          <FaqList faqs={landingFaqs.slice(2, 4)} className="md:border-t" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Final conversion: inline form + WhatsApp ---------------- */
-
-function FinalConversion() {
-  return (
-    <section id="contact" aria-labelledby="final-title" className="relative isolate overflow-hidden py-24 sm:py-32">
-      <Image src={photos.karachi} alt="" fill sizes="100vw" quality={85} placeholder="blur" className="-z-20 object-cover" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10"
-        style={{ background: "linear-gradient(180deg, rgba(5,11,34,0.92), rgba(5,11,34,0.55) 40%, rgba(5,11,34,0.85))" }}
-      />
-      <div className="container-x relative">
-        <div data-reveal="" className="grid overflow-hidden rounded-[28px] border border-white/15 bg-surface/85 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] backdrop-blur-md lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative flex flex-col justify-between gap-10 border-b border-line p-8 sm:p-12 lg:border-b-0 lg:border-r">
-            <div>
-              <Kicker>Talk to us</Kicker>
-              <h2 data-reveal="" id="final-title" className="mt-5 text-4xl text-ink sm:text-5xl">
-                Get a personalised plan for your business
-              </h2>
-              <p className="mt-5 text-lg text-muted">
-                An engineer replies {site.responseTime} with a route and a written price.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-cta btn-wa">
-                <WhatsAppIcon className="h-5 w-5" /> Prefer WhatsApp? Chat now
-              </a>
-              <p className="font-mono text-sm text-muted">
-                <a href={telHref} className="hover:text-ink">{site.phoneDisplay}</a> ·{" "}
-                <a href={`mailto:${site.email}`} className="break-all hover:text-ink">{site.email}</a>
-              </p>
-            </div>
-          </div>
-          <div className="p-8 sm:p-12">
-            <ContactForm source="landing-dark:inline" submitLabel="Send my enquiry" successHeadingLevel="h3" />
-          </div>
+          <ContactForm source="landing-dark:inline" submitLabel="Send my enquiry" successHeadingLevel="h3" />
         </div>
       </div>
     </section>

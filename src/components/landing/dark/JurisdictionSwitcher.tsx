@@ -9,7 +9,7 @@ const TABS = [
     label: "FBR",
     region: "Pakistan · goods",
     heading: "Federal Board of Revenue",
-    needs: ["Every invoice reported in real time", "IRN returned per invoice", "Scannable QR printed on the invoice", "Offline queue that syncs on reconnect"],
+    needs: ["Every invoice reported in real time", "FBR number and QR code on each invoice", "Offline queue that syncs on reconnect"],
     route: "Easy Invoicing, ERPNext, or your current software connected to FBR.",
     service: "FBR digital invoicing",
   },
@@ -27,7 +27,7 @@ const TABS = [
     label: "UAE FTA",
     region: "UAE · VAT-registered",
     heading: "UAE Federal Tax Authority",
-    needs: ["Peppol PINT UAE invoices (UBL 2.1 XML)", "Exchange through an Accredited Service Provider", "5% VAT handled correctly", "Arabic and English invoice output"],
+    needs: ["Peppol PINT UAE invoices (UBL 2.1 XML)", "Exchange through an Accredited Service Provider", "5% VAT handled correctly"],
     route: "ERPNext, Easy Invoicing, or middleware for your current system.",
     service: "UAE e-invoicing",
   },
@@ -66,12 +66,12 @@ export function JurisdictionSwitcher() {
             aria-controls={`${base}-panel`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`relative -mb-px flex-1 px-3 pb-4 pt-2 text-left transition-colors sm:flex-none sm:px-0 sm:pr-12 ${
+            className={`relative -mb-px flex-1 pb-4 pr-3 pt-2 text-left transition-colors sm:flex-none sm:pr-12 ${
               i === active ? "text-ink" : "text-muted hover:text-ink"
             }`}
           >
-            <span className="block font-display text-2xl font-semibold sm:text-4xl">{t.label}</span>
-            <span className="mt-1 block font-mono text-[11px] uppercase tracking-wide">{t.region}</span>
+            <span className="block whitespace-nowrap font-display text-xl font-semibold sm:text-4xl">{t.label}</span>
+            <span className="mt-1 block text-xs sm:text-sm">{t.region}</span>
             <span
               aria-hidden="true"
               className={`absolute inset-x-0 bottom-0 h-[2px] transition-colors sm:right-12 ${i === active ? "bg-highlight" : "bg-transparent"}`}
@@ -87,8 +87,8 @@ export function JurisdictionSwitcher() {
         className="grid gap-10 pt-10 lg:grid-cols-[1fr_1.1fr]"
       >
         <div>
-          <h3 className="text-3xl sm:text-4xl">{tab.heading}</h3>
-          <p className="mt-5 text-muted">
+          <h3 className="text-2xl">{tab.heading}</h3>
+          <p className="mt-3 text-muted">
             {tab.route}
           </p>
           <ContactTrigger
@@ -100,10 +100,10 @@ export function JurisdictionSwitcher() {
             Check my {tab.label} setup <span className="arrow" aria-hidden="true">→</span>
           </ContactTrigger>
         </div>
-        <ul className="divide-y divide-line rounded-brand-lg border border-line bg-surface/60">
-          {tab.needs.map((n, i) => (
-            <li key={n} className="flex items-baseline gap-5 px-6 py-5">
-              <span className="font-mono text-xs text-highlight">0{i + 1}</span>
+        <ul className="space-y-5 lg:pt-1">
+          {tab.needs.map((n) => (
+            <li key={n} className="flex items-baseline gap-4">
+              <span aria-hidden="true" className="font-semibold text-highlight">✓</span>
               <span className="text-lg">{n}</span>
             </li>
           ))}

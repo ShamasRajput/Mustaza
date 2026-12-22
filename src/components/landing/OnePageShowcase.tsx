@@ -39,7 +39,7 @@ const MAX_Y = fullPage.height - VIEW_H;
  * that scrolls itself from the invoice down to quick customer and item
  * creation. Pauses on hover/focus; no autoplay with reduced motion.
  */
-export function OnePageShowcase() {
+export function OnePageShowcase({ titlesOnly = false }: { titlesOnly?: boolean }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -92,11 +92,8 @@ export function OnePageShowcase() {
                 i === active ? "border-highlight/50 bg-surface" : "border-transparent hover:border-line hover:bg-surface/50"
               }`}
             >
-              <span className="flex items-baseline gap-4">
-                <span className={`font-mono text-xs ${i === active ? "text-highlight" : "text-muted"}`}>0{i + 1}</span>
-                <span className="font-display text-xl font-semibold text-ink">{s.title}</span>
-              </span>
-              <span className="mt-1.5 block pl-9 text-muted">{s.desc}</span>
+              <span className="block font-display text-xl font-semibold text-ink">{s.title}</span>
+              {!titlesOnly && <span className="mt-1.5 block text-muted">{s.desc}</span>}
               {i === active && playing && (
                 <span
                   key={`bar-${active}`}

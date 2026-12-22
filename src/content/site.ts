@@ -300,11 +300,11 @@ export const fbrFaqs: Faq[] = [
 /* Why Mustaza / principles                                            */
 /* ------------------------------------------------------------------ */
 
-export const reasons: Feature[] = [
-  { title: "Built for tax reality", desc: "Direct connection to FBR, SRB and the UAE FTA. We handle tax slabs, withholding and offline sync." },
-  { title: "Set up for you", desc: "We migrate your data, configure your chart of accounts and train your staff in English and Urdu." },
-  { title: "Support that answers", desc: "Direct WhatsApp and phone access to our lead engineers. No ticketing runaround." },
-  { title: "Grows with you", desc: "Scale from a single counter to multi-branch warehouses with no per-user licence penalties." },
+/** Shorter set for the home page */
+export const landingReasons: Feature[] = [
+  { title: "Set up for you", desc: "We move your data and train your staff in Urdu and English." },
+  { title: "Support that answers", desc: "Call or WhatsApp our engineers directly. No ticket queue." },
+  { title: "Grows with you", desc: "From one counter to every branch, with no per-user licence fees." },
 ];
 
 export const principles: Feature[] = [
@@ -321,7 +321,6 @@ export const facts = [
   { label: "Free trial", value: "30 days", detail: "Easy Invoicing or ERPNext, FBR connection included" },
   { label: "FBR setup", value: "Same day", detail: "For most businesses, once FBR credentials are ready" },
   { label: "Reply time", value: "1 working day", detail: "Or straight away on WhatsApp" },
-  { label: "Training", value: "Urdu & English", detail: "On site in Karachi, remote anywhere" },
 ];
 
 /** General FAQ used on the landing pages (subset + general questions) */

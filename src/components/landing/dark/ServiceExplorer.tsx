@@ -2,7 +2,6 @@
 
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
-import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { MediaBox } from "@/components/visuals/MediaBox";
 import type { Service } from "@/content/site";
 import { pageMedia } from "@/content/media";
@@ -48,7 +47,6 @@ export function ServiceExplorer({ services }: { services: Service[] }) {
                 i === active ? "text-ink" : "text-muted hover:text-ink"
               }`}
             >
-              <span className={`font-mono text-xs ${i === active ? "text-highlight" : ""}`}>0{i + 1}</span>
               <span className="font-display text-2xl font-bold">{svc.name}</span>
               <span
                 aria-hidden="true"
@@ -64,7 +62,6 @@ export function ServiceExplorer({ services }: { services: Service[] }) {
           role="tabpanel"
           id={`${base}-p`}
           aria-labelledby={`${base}-t-${active}`}
-          className="rounded-brand-lg border border-line bg-surface/70 p-10"
         >
           <ServiceDetail service={s} />
         </div>
@@ -75,7 +72,6 @@ export function ServiceExplorer({ services }: { services: Service[] }) {
         {services.map((svc, i) => (
           <details key={svc.slug} className="faq group border-b border-line" open={i === 0}>
             <summary className="flex items-baseline gap-4 py-5">
-              <span className="font-mono text-xs text-highlight">0{i + 1}</span>
               <span className="font-display text-xl font-bold">{svc.name}</span>
               <span className="faq-icon ml-auto text-xl text-muted" aria-hidden="true">+</span>
             </summary>
@@ -98,27 +94,15 @@ function ServiceDetail({ service, compact }: { service: Service; compact?: boole
           key={service.slug}
           media={media}
           sizes="(min-width: 1024px) 640px, 100vw"
-          className="mb-7 rounded-[14px] ring-1 ring-line"
+          className="mb-7 rounded-[14px]"
           imageClassName="panel-in"
         />
       )}
-      <p className="font-mono text-xs uppercase tracking-wide text-highlight">{service.badge}</p>
-      {!compact && <h3 className="mt-3 text-3xl">{service.title}</h3>}
-      <ul className={`mt-6 grid gap-x-8 gap-y-3 ${compact ? "" : "sm:grid-cols-2"}`}>
-        {service.features.map((f) => (
-          <li key={f.title} className="border-l border-highlight/50 pl-4">
-            <p className="font-semibold">{f.title}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <ContactTrigger service={service.name} source={`services:${service.slug}`} className="btn btn-cta btn-primary">
-          Discuss {service.name} <span className="arrow" aria-hidden="true">→</span>
-        </ContactTrigger>
-        <Link href={service.href} className="link-underline font-semibold text-link">
-          Full details
-        </Link>
-      </div>
+      {!compact && <h3 className="text-2xl">{service.title}</h3>}
+      <p className={`max-w-2xl text-muted ${compact ? "" : "mt-3"}`}>{service.summary}</p>
+      <Link href={service.href} className="link-underline mt-5 inline-block font-semibold text-link">
+        See details<span className="sr-only"> about {service.name}</span> <span aria-hidden="true">→</span>
+      </Link>
     </div>
   );
 }
