@@ -23,11 +23,9 @@ export default function ContactPage() {
         <Breadcrumbs items={[{ label: "Contact" }]} />
         <div className="mt-10 grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="eyebrow">Get in touch</p>
-            <h1 className="mt-4 text-4xl sm:text-6xl">Tell us what you&apos;re looking for</h1>
+            <h1 className="text-4xl sm:text-5xl">Tell us what you&apos;re looking for</h1>
             <p className="mt-6 text-lg text-muted">
-              Call or WhatsApp us on {site.phoneDisplay}, email {site.email}, or send the form. We reply{" "}
-              {site.responseTime} and can usually get you started on a 30-day free trial the same day.
+              We reply {site.responseTime} and can usually start your 30-day free trial the same day.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -42,19 +40,19 @@ export default function ContactPage() {
               {site.email}
             </a>
 
-            <dl className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
+            <dl className="mt-12 grid gap-8 sm:grid-cols-2">
               {offices.map((o) => (
                 <div key={o.city}>
-                  <dt className="font-display text-2xl font-bold">{o.city}</dt>
-                  <dd className="mt-2 text-muted">{o.address}</dd>
+                  <dt className="font-display text-lg font-semibold">{o.city}</dt>
+                  <dd className="mt-1 text-muted">{o.address}</dd>
                   <dd className="text-muted">{o.country}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div className="border border-line bg-surface p-6 sm:p-10">
-            <h2 className="text-2xl sm:text-3xl">Send us an enquiry</h2>
+          <div className="rounded-[24px] bg-surface p-6 sm:p-10">
+            <h2 className="text-2xl">Send us an enquiry</h2>
             <p className="mt-2 text-muted">Only your name and number are required.</p>
             <div className="mt-8">
               <ContactForm source="page:/contact" />

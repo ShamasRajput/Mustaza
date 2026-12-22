@@ -68,15 +68,6 @@ export const pageMedia: Record<string, Media> = {
   "/blog": photo(accounting, "Hands with a calculator over an invoice", "Guides"),
 };
 
-/** Photo beside "How we deliver" on each service page, keyed by service slug. */
-export const processMedia: Record<string, Media> = {
-  "erp-solutions": photo(erpInstall, "Engineer guiding a client through software on his laptop", "Setup at your office"),
-  "accounting-billing": photo(retailCounter, "Shopkeeper behind the counter of a South Asian retail shop"),
-  "hr-software": photo(accounting, "Hands with a calculator over an invoice"),
-  "srb-integration": photo(restaurant, "Restaurant counter with an ordering screen"),
-  "custom-app-development": photo(erpInstall, "Engineer guiding a client through software on his laptop"),
-};
-
 export type GalleryItem = { image: StaticImageData; title: string; desc: string; alt: string;
   label: string;
   /** Continues the app background below captures shorter than the 16:10 frame */
@@ -129,7 +120,7 @@ const shots = {
 
 /** Screenshot galleries, keyed by page path. */
 export const pageGallery: Record<string, GalleryItem[]> = {
-  "/services/accounting-billing": [shots.excel, shots.bulk, shots.saleTypes, shots.search],
-  "/fbr-digital-invoicing": [shots.invoices, shots.excel, shots.bulk, shots.saleTypes],
+  "/services/accounting-billing": [shots.excel, shots.search],
+  "/fbr-digital-invoicing": [shots.invoices, shots.bulk],
   "/fbr-invoice-api": [shots.bulk, shots.saleTypes],
 };

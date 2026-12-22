@@ -69,7 +69,6 @@ export type Service = {
   metaTitle?: string;
   /** Search-result description when it should differ from the summary */
   metaDescription?: string;
-  badge: string;
   summary: string;
   overview: string;
   features: Feature[];
@@ -86,7 +85,6 @@ export const services: Service[] = [
     name: "ERPNext",
     title: "ERPNext setup and customisation",
     h1: "ERPNext Setup and Custom ERP Solutions",
-    badge: "Core specialty",
     featured: true,
     href: "/services/erp-solutions",
     summary:
@@ -118,7 +116,6 @@ export const services: Service[] = [
     metaTitle: "Easy Invoicing: Billing and Accounting Software",
     metaDescription:
       "Counter and wholesale billing, customer and supplier ledgers, WhatsApp invoices and statements, Excel upload and FBR sale types. Free 30-day trial.",
-    badge: "Day-to-day operations",
     href: "/services/accounting-billing",
     summary:
       "Fast counter billing, customer ledgers, recovery reminders and sales tax invoicing built for local commerce.",
@@ -144,7 +141,6 @@ export const services: Service[] = [
     name: "HR & payroll",
     title: "HR and payroll software",
     h1: "HR and Payroll Software for Growing Companies",
-    badge: "Workforce management",
     href: "/services/hr-software",
     summary:
       "Biometric attendance sync, salary structures, Pakistani tax slab calculations, EOBI and SESSI reporting, and instant pay slips.",
@@ -169,7 +165,6 @@ export const services: Service[] = [
     title: "SRB invoicing integration",
     h1: "SRB Invoicing Integration for Karachi and Sindh Businesses",
     metaTitle: "SRB Invoicing Integration for Sindh Businesses",
-    badge: "Provincial compliance",
     href: "/services/srb-integration",
     summary:
       "POS and e-invoicing for Karachi restaurants, hotels and service firms in Sindh, with the SRB verification code on every receipt.",
@@ -193,7 +188,6 @@ export const services: Service[] = [
     name: "UAE e-invoicing",
     title: "Dubai and UAE e-invoicing (FTA)",
     h1: "Dubai and UAE E-Invoicing Software and FTA Integration",
-    badge: "UAE & GCC compliance",
     href: "/dubai-e-invoicing",
     summary:
       "Peppol-based e-invoicing for UAE businesses: 5% VAT calculated automatically, ERPNext and POS connectivity, and exchange through accredited service providers.",
@@ -221,7 +215,6 @@ export const services: Service[] = [
     name: "Custom software",
     title: "Custom app development",
     h1: "Custom Web and Mobile App Development",
-    badge: "Tailored engineering",
     href: "/services/custom-app-development",
     summary:
       "Web and mobile apps, distributor portals and APIs built on Python and Django by our teams in Karachi and London.",
@@ -577,7 +570,5 @@ export const mainNav = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "FBR invoicing", href: "/fbr-digital-invoicing" },
-  { label: "FBR vs SRB", href: "/fbr-srb" },
   { label: "About", href: "/about" },
-  { label: "Guides", href: "/blog" },
 ];

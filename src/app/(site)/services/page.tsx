@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { CtaPanel, PageHero } from "@/components/pages/PageParts";
 import { pageMedia, photos } from "@/content/media";
 import { MediaBox } from "@/components/visuals/MediaBox";
@@ -21,54 +20,35 @@ export default function ServicesPage() {
       <PageHero
         media={pageMedia["/services"]}
         crumbs={[{ label: "Services" }]}
-        eyebrow="Software solutions"
         title="Everything you need to run your business and stay compliant"
-        lead="Built for enterprise control, fast counter billing and workforce payroll, with integration into FBR, SRB and UAE tax systems."
+        lead="ERP, billing, payroll and custom software, connected to FBR, SRB and UAE tax systems."
         intent="general"
         primaryLabel="Get a recommendation"
         source="page:/services"
       />
-      <section className="py-20 sm:py-24">
+      <section className="pb-20 pt-8 sm:pb-24">
         <div className="container-x">
-          <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
+          <ul className="grid gap-x-12 gap-y-16 md:grid-cols-2">
             {services.map((s, i) => {
               const media = pageMedia[s.href];
               return (
-              <Reveal as="li" key={s.slug} delay={(i % 2) * 80} className="flex flex-col bg-surface p-8 sm:p-10">
-                {media && (
-                  <Link
-                    href={s.href}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    className="group relative -mx-8 -mt-8 mb-8 block overflow-hidden sm:-mx-10 sm:-mt-10"
-                  >
-                    <MediaBox
-                      media={media}
-                      alt=""
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      imageClassName="transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
+                <Reveal as="li" key={s.slug} delay={(i % 2) * 80}>
+                  {media && (
+                    <Link href={s.href} tabIndex={-1} aria-hidden="true" className="group mb-6 block overflow-hidden rounded-[20px]">
+                      <MediaBox
+                        media={media}
+                        alt=""
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        imageClassName="transition-transform duration-700 group-hover:scale-[1.02]"
+                      />
+                    </Link>
+                  )}
+                  <h2 className="text-2xl">{s.title}</h2>
+                  <p className="mt-2 text-muted">{s.summary}</p>
+                  <Link href={s.href} className="link-underline mt-4 inline-block font-semibold text-link">
+                    See details<span className="sr-only"> about {s.name}</span> <span aria-hidden="true">→</span>
                   </Link>
-                )}
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-mono text-sm text-muted">0{i + 1}</span>
-                  <span className="eyebrow">{s.badge}</span>
-                </div>
-                <h2 className="mt-6 text-3xl">
-                  <Link href={s.href} className="link-underline">
-                    {s.title}
-                  </Link>
-                </h2>
-                <p className="mt-4 flex-1 text-muted">{s.summary}</p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <Link href={s.href} className="btn btn-cta btn-outline">
-                    Explore {s.name}
-                  </Link>
-                  <ContactTrigger service={s.name} source={`page:/services:${s.slug}`} className="link-underline font-semibold text-link">
-                    Ask about this →
-                  </ContactTrigger>
-                </div>
-              </Reveal>
+                </Reveal>
               );
             })}
           </ul>
@@ -77,8 +57,7 @@ export default function ServicesPage() {
       <PhotoBand image={photos.trainingSession} position="60% 40%" labelledBy="training-title" className="py-24 sm:py-36">
         <div className="container-x">
           <div className="max-w-xl">
-            <p className="eyebrow">Set up for you</p>
-            <h2 data-reveal="" id="training-title" className="mt-4 text-4xl text-white sm:text-5xl">
+            <h2 data-reveal="" id="training-title" className="text-3xl text-white sm:text-4xl">
               Trained in Urdu and English.
             </h2>
             <p data-reveal="" className="mt-5 text-lg text-white/80">

@@ -134,7 +134,10 @@ function JurisdictionSection() {
         <div data-reveal="" className="mt-12">
           <JurisdictionSwitcher />
         </div>
-        <p className="mt-10 text-sm text-muted">Please confirm your liability with FBR, SRB or your tax adviser.</p>
+        <p className="mt-10 text-sm text-muted">Not sure which applies?{" "}
+          <Link href="/fbr-srb" className="link-underline font-semibold text-link">Compare FBR and SRB</Link>, and confirm
+          with your tax adviser.
+        </p>
       </div>
     </section>
   );

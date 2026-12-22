@@ -17,7 +17,6 @@ export default function BlogPage() {
       <PageHero
         media={pageMedia["/blog"]}
         crumbs={[{ label: "Guides" }]}
-        eyebrow="Knowledge base"
         title="Regulatory and software guides"
         lead="Practical notes from our engineers on digital invoicing, ERP and tax automation."
         intent="general"
@@ -26,19 +25,14 @@ export default function BlogPage() {
       />
       <section className="py-20 sm:py-24">
         <div className="container-x">
-          <ul className="border-t-2 border-line-strong">
+          <ul className="divide-y divide-line">
             {posts.map((p) => (
-              <li key={p.slug} className="border-b border-line">
-                <Link href={`/blog/${p.slug}`} className="group grid gap-3 py-9 md:grid-cols-[12rem_1fr_auto] md:gap-10">
-                  <span className="eyebrow">{p.category}</span>
-                  <span>
-                    <span className="block font-display text-2xl font-bold group-hover:text-accent sm:text-3xl">{p.title}</span>
-                    <span className="mt-3 block text-muted">{p.excerpt}</span>
-                  </span>
-                  <span className="font-mono text-xs text-muted md:text-right">
-                    {p.published}
-                    <br />
-                    {readTime(p)}
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className="group block max-w-3xl py-9">
+                  <span className="block font-display text-2xl font-semibold group-hover:text-accent">{p.title}</span>
+                  <span className="mt-2 block text-muted">{p.excerpt}</span>
+                  <span className="mt-3 block text-sm text-muted">
+                    {p.published} · {readTime(p)}
                   </span>
                 </Link>
               </li>

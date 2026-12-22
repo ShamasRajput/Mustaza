@@ -32,13 +32,11 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
   );
 }
 
-/** Inner-page hero: ruled paper, left-aligned, CTA pair. */
+/** Inner-page hero: title, one sentence and the CTA pair. */
 export function PageHero({
   crumbs,
-  eyebrow,
   title,
   lead,
-  meta,
   service,
   intent = "review",
   primaryLabel = "Book a free review",
@@ -47,34 +45,21 @@ export function PageHero({
 }: {
   media?: Media;
   crumbs: { label: string; href?: string }[];
-  eyebrow: string;
   title: string;
   lead: string;
-  meta?: React.ReactNode;
   service?: string;
   intent?: ContactIntent;
   primaryLabel?: string;
   source: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-50"
-        style={{
-          backgroundImage: "linear-gradient(to bottom, transparent 39px, var(--line) 40px)",
-          backgroundSize: "100% 40px",
-          maskImage: "linear-gradient(to bottom, black, transparent 90%)",
-        }}
-      />
+    <section className="relative overflow-hidden">
       <div className="container-x relative pb-16 pt-10 sm:pb-20 sm:pt-12">
         <Breadcrumbs items={crumbs} />
         <div className={media ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]" : ""}>
           <div>
-            <p className="eyebrow rise mt-10">{eyebrow}</p>
-            <h1 className={`rise mt-4 max-w-4xl text-4xl [--d:80ms] sm:text-5xl ${media ? "lg:text-[3.4rem]" : "lg:text-6xl"}`}>{title}</h1>
+            <h1 className={`rise mt-10 max-w-4xl text-4xl [--d:80ms] sm:text-5xl ${media ? "lg:text-[3.4rem]" : "lg:text-6xl"}`}>{title}</h1>
             <p className="rise mt-6 max-w-3xl text-lg text-muted [--d:180ms] sm:text-xl">{lead}</p>
-            {meta && <div className="rise mt-6 max-w-3xl font-mono text-xs leading-relaxed text-muted [--d:240ms]">{meta}</div>}
             <div className="rise mt-9 flex flex-wrap gap-3 [--d:300ms]">
               <ContactTrigger intent={intent} service={service} source={source} className="btn btn-cta btn-primary">
                 {primaryLabel} <span className="arrow" aria-hidden="true">→</span>
@@ -152,11 +137,10 @@ export function CtaPanel({
   );
 }
 
-export function SectionTitle({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead?: string }) {
+export function SectionTitle({ title, lead }: { title: string; lead?: string }) {
   return (
     <div data-reveal="" className="max-w-3xl">
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-4 text-3xl sm:text-4xl">{title}</h2>
+      <h2 className="text-3xl sm:text-4xl">{title}</h2>
       {lead && <p className="mt-4 text-lg text-muted">{lead}</p>}
     </div>
   );
